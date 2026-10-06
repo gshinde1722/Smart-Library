@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal — Smart Library</title>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <span class="fw-bold">Smart Library</span>
+                    <span class="sidebar-role-badge">Student Portal</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav nav flex-column" role="tablist">
+                <div class="sidebar-nav-label">Circulation</div>
+                <button class="sidebar-link active" data-bs-toggle="pill" data-bs-target="#tab-my-books" type="button" role="tab" aria-selected="true" onclick="loadActiveLoans()">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>My Issued Books</span>
+                </button>
+                <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#tab-catalog" type="button" role="tab" aria-selected="false" onclick="loadBooks()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search Catalog</span>
+                </button>
+                <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#tab-history" type="button" role="tab" aria-selected="false" onclick="loadHistory()">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Borrowing History</span>
+                </button>
+
+                <div class="sidebar-nav-label">Settings</div>
+                <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#tab-profile" type="button" role="tab" aria-selected="false" onclick="loadProfile()">
+                    <i class="fa-solid fa-id-card"></i>
+                    <span>Digital ID & Profile</span>
+                </button>
+
+                <div class="sidebar-nav-label">Navigation</div>
+                <a class="sidebar-link" href="/index.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Public Home</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user-pill">
+                    <div class="user-avatar" id="avatarInitials">ST</div>
+                    <div class="user-info">
+                        <div class="user-name" id="navStudentName">Loading...</div>
+                        <div class="user-role" id="navCollegeName">College Library</div>
+                    </div>
+                    <button class="btn btn-link text-secondary p-0 ms-auto" title="Sign Out" onclick="api.logout()">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="app-main">
+            <!-- Header Bar -->
+            <header class="main-header">
+                <div>
+                    <h5 class="fw-bold mb-0 text-dark">Student Circulation Desk</h5>
+                    <small class="text-muted" id="headerSubtitle">Manage your borrowed books, active loans, and catalog searches.</small>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge badge-status-available px-3 py-2" id="studentStatusBadge">
+                        <i class="fa-solid fa-check-circle me-1"></i> Active Member
+                    </span>
+                    <button class="btn btn-outline-neutral btn-sm" onclick="api.logout()">
+                        <i class="fa-solid fa-arrow-right-from-bracket me-1 text-muted"></i> Sign Out
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="page-content">
+
+                <!-- Digital Library Card & Stats Row -->
+                <div class="row g-4 mb-4">
+                    <!-- Digital ID Barcode Card -->
+                    <div class="col-lg-7">
+                        <div class="app-card h-100 p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-1 rounded-pill mb-2 fw-semibold">
+                                        <i class="fa-solid fa-id-card me-1"></i> Digital Library Card
+                                    </span>
+                                    <h4 class="fw-bold text-dark mb-1" id="studentHeaderName">Loading Student...</h4>
+                                    <p class="text-muted small mb-0" id="studentHeaderDetails">Student ID: ... | Branch: ...</p>
+                                </div>
+                            </div>
+                            <hr class="my-3 text-secondary-subtle">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                                <div class="barcode-visual">
+                                    <div class="barcode-lines">|| | ||| | || |||| | |||</div>
+                                    <div class="barcode-code" id="visualBarcodeText">STU-BARCODE</div>
+                                </div>
+                                <div class="flex-grow-1" style="max-width: 320px;">
+                                    <label class="small text-muted fw-semibold mb-1">Your Library Barcode</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" id="barcodeStringInput" class="form-control fw-bold font-monospace bg-light" readonly value="...">
+                                        <button class="btn btn-outline-neutral" onclick="copyBarcode()" title="Copy to clipboard">
+                                            <i class="fa-solid fa-copy me-1"></i> Copy
+                                        </button>
+                                    </div>
+                                    <small class="text-muted" style="font-size: 0.75rem;">Show this barcode to the librarian to check out books.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Summary Metrics -->
+                    <div class="col-lg-5">
+                        <div class="row g-3 h-100">
+                            <div class="col-6">
+                                <div class="stat-card-modern h-100">
+                                    <div class="stat-meta">
+                                        <div class="stat-icon-wrapper bg-warning text-dark">
+                                            <i class="fa-solid fa-book-open"></i>
+                                        </div>
+                                        <span class="stat-badge">Current</span>
+                                    </div>
+                                    <div class="stat-number" id="statCurrentlyIssued">0</div>
+                                    <div class="stat-title">Currently Issued</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-card-modern h-100">
+                                    <div class="stat-meta">
+                                        <div class="stat-icon-wrapper bg-primary text-white">
+                                            <i class="fa-solid fa-clock-rotate-left"></i>
+                                        </div>
+                                        <span class="stat-badge">Total</span>
+                                    </div>
+                                    <div class="stat-number" id="statTotalBorrowed">0</div>
+                                    <div class="stat-title">Total Borrowed</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-card-modern h-100">
+                                    <div class="stat-meta">
+                                        <div class="stat-icon-wrapper bg-danger text-white">
+                                            <i class="fa-solid fa-circle-exclamation"></i>
+                                        </div>
+                                        <span class="stat-badge">Alert</span>
+                                    </div>
+                                    <div class="stat-number text-danger" id="statOverdue">0</div>
+                                    <div class="stat-title">Overdue Books</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-card-modern h-100">
+                                    <div class="stat-meta">
+                                        <div class="stat-icon-wrapper bg-info text-dark">
+                                            <i class="fa-solid fa-shield-halved"></i>
+                                        </div>
+                                        <span class="stat-badge">Quota</span>
+                                    </div>
+                                    <div class="stat-number" id="statMaxLimit">3</div>
+                                    <div class="stat-title">Max Allowed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Panes Content -->
+                <div class="tab-content" id="studentTabsContent">
+
+                    <!-- TAB 1: Currently Issued Books -->
+                    <div class="tab-pane fade show active" id="tab-my-books" role="tabpanel">
+                        <div class="app-card">
+                            <div class="app-card-header">
+                                <h6 class="app-card-title">
+                                    <i class="fa-solid fa-book-bookmark text-primary me-2"></i>Currently Borrowed Books
+                                </h6>
+                                <button class="btn btn-sm btn-outline-neutral" onclick="loadActiveLoans()">
+                                    <i class="fa-solid fa-rotate-right me-1 text-muted"></i> Refresh
+                                </button>
+                            </div>
+                            <div class="p-0">
+                                <div class="table-responsive">
+                                    <table class="table-modern">
+                                        <thead>
+                                            <tr>
+                                                <th>Book Title</th>
+                                                <th>Author</th>
+                                                <th>Copy Barcode</th>
+                                                <th>Issue Date</th>
+                                                <th>Due Date</th>
+                                                <th>Loan Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="activeLoansTableBody">
+                                            <tr>
+                                                <td colspan="6" class="text-center py-4 text-muted">
+                                                    <div class="spinner-border spinner-border-sm text-primary"></div> Loading active loans...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: Search Catalog -->
+                    <div class="tab-pane fade" id="tab-catalog" role="tabpanel">
+                        <div class="app-card">
+                            <div class="app-card-header flex-column flex-md-row gap-3">
+                                <div class="w-100">
+                                    <div class="row g-2 align-items-center">
+                                        <div class="col-md-5">
+                                            <div class="input-group input-group-sm">
+                                                <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                                <input type="text" id="catalogSearchKeyword" class="form-control" placeholder="Search title, author, ISBN..." onkeyup="if(event.key==='Enter') searchBooks()">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="text" id="catalogCategoryFilter" class="form-control form-control-sm" placeholder="Filter by category (e.g. Computer Science)">
+                                        </div>
+                                        <div class="col-md-3 d-flex gap-2">
+                                            <button class="btn btn-sm btn-accent flex-grow-1" onclick="searchBooks()">
+                                                <i class="fa-solid fa-filter me-1"></i> Search
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-neutral" onclick="resetBookSearch()">
+                                                Reset
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-0">
+                                <div class="table-responsive">
+                                    <table class="table-modern">
+                                        <thead>
+                                            <tr>
+                                                <th>Title</th>
+                                                <th>Author</th>
+                                                <th>Category</th>
+                                                <th>ISBN</th>
+                                                <th>Available / Total</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="catalogTableBody">
+                                            <tr>
+                                                <td colspan="7" class="text-center py-4 text-muted">Use search or click Browse Catalog to view books.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: Borrowing History -->
+                    <div class="tab-pane fade" id="tab-history" role="tabpanel">
+                        <div class="app-card">
+                            <div class="app-card-header">
+                                <h6 class="app-card-title">
+                                    <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Borrowing History Log
+                                </h6>
+                                <button class="btn btn-sm btn-outline-neutral" onclick="loadHistory()">
+                                    <i class="fa-solid fa-rotate-right me-1 text-muted"></i> Refresh
+                                </button>
+                            </div>
+                            <div class="p-0">
+                                <div class="table-responsive">
+                                    <table class="table-modern">
+                                        <thead>
+                                            <tr>
+                                                <th>Book Title</th>
+                                                <th>Author</th>
+                                                <th>Copy Barcode</th>
+                                                <th>Issue Date</th>
+                                                <th>Due Date</th>
+                                                <th>Return Date</th>
+                                                <th>Status</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="historyTableBody">
+                                            <tr>
+                                                <td colspan="8" class="text-center py-4 text-muted">Loading history records...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: Profile Settings -->
+                    <div class="tab-pane fade" id="tab-profile" role="tabpanel">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-9">
+                                <div class="app-card">
+                                    <div class="app-card-header">
+                                        <h6 class="app-card-title">
+                                            <i class="fa-solid fa-user-gear text-primary me-2"></i>My Student Profile & Credentials
+                                        </h6>
+                                    </div>
+                                    <div class="p-4">
+                                        <form id="profileForm" onsubmit="saveProfile(event)">
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-semibold small text-dark">Affiliated College</label>
+                                                    <input type="text" id="profCollege" class="form-control bg-light" readonly>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-semibold small text-dark">Student ID / Roll Number</label>
+                                                    <input type="text" id="profStudentId" class="form-control bg-light" readonly>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-semibold small text-dark">Barcode Identifier</label>
+                                                    <input type="text" id="profBarcode" class="form-control fw-bold font-monospace bg-light" readonly>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-semibold small text-dark">Account Username</label>
+                                                    <input type="text" id="profUsername" class="form-control bg-light" readonly>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-semibold small text-dark">Full Legal Name <span class="text-danger">*</span></label>
+                                                    <input type="text" id="profFullName" class="form-control" required>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-semibold small text-dark">Phone Number</label>
+                                                    <input type="text" id="profPhone" class="form-control">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-semibold small text-dark">Department / Major</label>
+                                                    <input type="text" id="profDepartment" class="form-control">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label fw-semibold small text-dark">Year of Study</label>
+                                                    <select id="profYear" class="form-select">
+                                                        <option value="1st Year">1st Year</option>
+                                                        <option value="2nd Year">2nd Year</option>
+                                                        <option value="3rd Year">3rd Year</option>
+                                                        <option value="4th Year">4th Year</option>
+                                                        <option value="Postgraduate">Postgraduate</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="mt-4 pt-3 border-top text-end">
+                                                <button type="submit" class="btn btn-accent px-4 py-2">
+                                                    <i class="fa-solid fa-floppy-disk me-1"></i> Save Changes
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: Book Details & Copies -->
+    <div class="modal fade" id="bookDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom py-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <h5 class="modal-title fw-bold text-dark mb-0" id="modalBookTitle">Book Details</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><strong class="small text-muted d-block">Author</strong> <span id="modalBookAuthor" class="fw-semibold text-dark">-</span></div>
+                        <div class="col-md-6"><strong class="small text-muted d-block">ISBN</strong> <span id="modalBookIsbn" class="font-monospace text-dark">-</span></div>
+                        <div class="col-md-6"><strong class="small text-muted d-block">Publisher</strong> <span id="modalBookPublisher" class="text-dark">-</span></div>
+                        <div class="col-md-6"><strong class="small text-muted d-block">Category</strong> <span id="modalBookCategory" class="badge bg-light text-dark border">-</span></div>
+                        <div class="col-md-6"><strong class="small text-muted d-block">Edition</strong> <span id="modalBookEdition" class="text-dark">-</span></div>
+                    </div>
+                    <div class="mb-4">
+                        <strong class="small text-muted d-block mb-1">Description</strong>
+                        <p class="text-muted small mb-0 p-3 bg-light rounded" id="modalBookDescription">No description available.</p>
+                    </div>
+                    <h6 class="fw-bold text-dark mb-2">Shelf Copies & Real-Time Availability</h6>
+                    <div class="table-responsive">
+                        <table class="table-modern">
+                            <thead>
+                                <tr>
+                                    <th>Copy #</th>
+                                    <th>Barcode</th>
+                                    <th>Shelf / Rack</th>
+                                    <th>Current Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modalBookCopiesTable">
+                                <tr><td colspan="4" class="text-center py-2 text-muted">Loading copies...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script>
+        // Authentication check
+        if (!api.checkAuth(['ROLE_STUDENT'])) {
+            // will redirect if not student
+        }
+
+        let currentProfile = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initStudentDashboard();
+        });
+
+        async function initStudentDashboard() {
+            await loadProfile();
+            loadDashboardStats();
+            loadActiveLoans();
+        }
+
+        async function loadProfile() {
+            try {
+                const res = await api.get('/student/profile');
+                currentProfile = res.data;
+
+                document.getElementById('navStudentName').textContent = currentProfile.fullName;
+                document.getElementById('navCollegeName').textContent = currentProfile.collegeName;
+                document.getElementById('studentHeaderName').textContent = currentProfile.fullName;
+                document.getElementById('studentHeaderDetails').textContent = 
+                    `Roll: ${currentProfile.studentIdNumber} | Dept: ${currentProfile.department || 'General'} (${currentProfile.yearOfStudy || ''})`;
+                
+                const initials = currentProfile.fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                const avatarEl = document.getElementById('avatarInitials');
+                if (avatarEl) avatarEl.textContent = initials || 'ST';
+
+                document.getElementById('visualBarcodeText').textContent = currentProfile.studentBarcode;
+                document.getElementById('barcodeStringInput').value = currentProfile.studentBarcode;
+
+                // Form fill
+                document.getElementById('profCollege').value = `${currentProfile.collegeName} (${currentProfile.collegeCode})`;
+                document.getElementById('profStudentId').value = currentProfile.studentIdNumber;
+                document.getElementById('profBarcode').value = currentProfile.studentBarcode;
+                document.getElementById('profUsername').value = currentProfile.username;
+                document.getElementById('profFullName').value = currentProfile.fullName;
+                document.getElementById('profPhone').value = currentProfile.phone || '';
+                document.getElementById('profDepartment').value = currentProfile.department || '';
+                document.getElementById('profYear').value = currentProfile.yearOfStudy || '1st Year';
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function loadDashboardStats() {
+            try {
+                const res = await api.get('/student/dashboard');
+                const stats = res.data;
+                document.getElementById('statCurrentlyIssued').textContent = stats.currentlyIssued;
+                document.getElementById('statTotalBorrowed').textContent = stats.totalBorrowed;
+                document.getElementById('statOverdue').textContent = stats.overdueBooks;
+                document.getElementById('statMaxLimit').textContent = stats.maxBooksAllowed;
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function loadActiveLoans() {
+            const tbody = document.getElementById('activeLoansTableBody');
+            try {
+                const res = await api.get('/student/loans/active');
+                const loans = res.data || [];
+
+                if (loans.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="fa-solid fa-book-open fs-2 text-secondary mb-2 d-block"></i>
+                                You have no currently borrowed books. Explore the catalog to borrow titles!
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                tbody.innerHTML = loans.map(l => {
+                    const isOverdue = l.overdue;
+                    const badgeClass = isOverdue ? 'badge-status-lost' : 'badge-status-issued';
+                    const statusText = isOverdue ? 'OVERDUE' : 'ISSUED';
+                    return `
+                        <tr>
+                            <td class="fw-bold text-dark">${l.bookTitle}</td>
+                            <td>${l.bookAuthor}</td>
+                            <td><code>${l.copyBarcode}</code></td>
+                            <td>${l.issueDate}</td>
+                            <td class="${isOverdue ? 'text-danger fw-bold' : ''}">${l.dueDate}</td>
+                            <td><span class="badge ${badgeClass}">${statusText}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-danger py-3 text-center">Error: ${err.message}</td></tr>`;
+            }
+        }
+
+        async function searchBooks() {
+            const keyword = document.getElementById('catalogSearchKeyword').value.trim();
+            const category = document.getElementById('catalogCategoryFilter').value.trim();
+            const tbody = document.getElementById('catalogTableBody');
+
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm text-primary"></div> Searching books...</td></tr>';
+
+            try {
+                const query = new URLSearchParams();
+                if (keyword) query.append('keyword', keyword);
+                if (category) query.append('category', category);
+
+                const res = await api.get(`/student/books?${query.toString()}`);
+                const books = res.data || [];
+
+                if (books.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No books found matching your query.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = books.map(b => {
+                    const isAvailable = b.availableCopies > 0;
+                    const badgeClass = isAvailable ? 'badge-status-available' : 'badge-status-lost';
+                    return `
+                        <tr>
+                            <td class="fw-bold text-dark">${b.title}</td>
+                            <td>${b.author}</td>
+                            <td><span class="badge bg-light text-dark border">${b.category || 'General'}</span></td>
+                            <td><small class="text-muted font-monospace">${b.isbn || 'N/A'}</small></td>
+                            <td><strong>${b.availableCopies}</strong> / ${b.totalCopies}</td>
+                            <td>
+                                <span class="badge ${badgeClass}">
+                                    ${isAvailable ? 'AVAILABLE' : 'OUT OF STOCK'}
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-neutral" onclick="viewBookDetails(${b.id})">
+                                    <i class="fa-solid fa-eye me-1 text-primary"></i> Details
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-danger py-3 text-center">Error: ${err.message}</td></tr>`;
+            }
+        }
+
+        function resetBookSearch() {
+            document.getElementById('catalogSearchKeyword').value = '';
+            document.getElementById('catalogCategoryFilter').value = '';
+            searchBooks();
+        }
+
+        function loadBooks() {
+            searchBooks();
+        }
+
+        async function viewBookDetails(bookId) {
+            try {
+                const res = await api.get(`/student/books/${bookId}`);
+                const b = res.data;
+
+                document.getElementById('modalBookTitle').textContent = b.title;
+                document.getElementById('modalBookAuthor').textContent = b.author;
+                document.getElementById('modalBookIsbn').textContent = b.isbn || 'N/A';
+                document.getElementById('modalBookPublisher').textContent = b.publisher || 'N/A';
+                document.getElementById('modalBookCategory').textContent = b.category || 'N/A';
+                document.getElementById('modalBookEdition').textContent = b.edition || 'N/A';
+                document.getElementById('modalBookDescription').textContent = b.description || 'No description provided.';
+
+                // Load copies
+                const copiesRes = await api.get(`/student/books/${bookId}/copies`);
+                const copies = copiesRes.data || [];
+
+                const copiesTbody = document.getElementById('modalBookCopiesTable');
+                if (copies.length === 0) {
+                    copiesTbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No copies cataloged yet.</td></tr>';
+                } else {
+                    copiesTbody.innerHTML = copies.map(c => {
+                        const isAvail = c.status === 'AVAILABLE';
+                        const badgeClass = isAvail ? 'badge-status-available' : 'badge-status-issued';
+                        return `
+                            <tr>
+                                <td>#${c.copyNumber}</td>
+                                <td><code>${c.barcode}</code></td>
+                                <td>${c.rackLocation || 'General Shelf'}</td>
+                                <td><span class="badge ${badgeClass}">${c.status}</span></td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('bookDetailsModal')).show();
+            } catch (err) {
+                if (window.api && api.showToast) {
+                    api.showToast('Failed to load book details: ' + err.message, 'error');
+                } else {
+                    alert('Failed to load book details: ' + err.message);
+                }
+            }
+        }
+
+        async function loadHistory() {
+            const tbody = document.getElementById('historyTableBody');
+            try {
+                const res = await api.get('/student/loans/history');
+                const history = res.data || [];
+
+                if (history.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No borrowing history records yet.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = history.map(h => {
+                    let badgeClass = 'badge-status-issued';
+                    if (h.status === 'RETURNED') badgeClass = 'badge-status-available';
+                    else if (h.overdue) badgeClass = 'badge-status-lost';
+
+                    return `
+                        <tr>
+                            <td class="fw-bold text-dark">${h.bookTitle}</td>
+                            <td>${h.bookAuthor}</td>
+                            <td><code>${h.copyBarcode}</code></td>
+                            <td>${h.issueDate}</td>
+                            <td>${h.dueDate}</td>
+                            <td>${h.returnDate || '<span class="text-muted">Active</span>'}</td>
+                            <td><span class="badge ${badgeClass}">${h.status}</span></td>
+                            <td><small class="text-muted">${h.remarks || '-'}</small></td>
+                        </tr>
+                    `;
+                }).join('');
+
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-danger py-3 text-center">Error: ${err.message}</td></tr>`;
+            }
+        }
+
+        async function saveProfile(e) {
+            e.preventDefault();
+            const payload = {
+                fullName: document.getElementById('profFullName').value.trim(),
+                phone: document.getElementById('profPhone').value.trim(),
+                department: document.getElementById('profDepartment').value.trim(),
+                yearOfStudy: document.getElementById('profYear').value
+            };
+
+            try {
+                await api.put('/student/profile', payload);
+                if (window.api && api.showToast) {
+                    api.showToast('Profile updated successfully.', 'success');
+                } else {
+                    alert('Profile updated successfully.');
+                }
+                loadProfile();
+            } catch (err) {
+                if (window.api && api.showToast) {
+                    api.showToast('Failed to update profile: ' + err.message, 'error');
+                } else {
+                    alert('Failed to update profile: ' + err.message);
+                }
+            }
+        }
+
+        function copyBarcode() {
+            const input = document.getElementById('barcodeStringInput');
+            if (!input) return;
+            const text = input.value;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    if (window.api && api.showToast) {
+                        api.showToast('Barcode copied to clipboard: ' + text, 'info');
+                    } else {
+                        alert('Barcode copied: ' + text);
+                    }
+                }).catch(() => fallbackCopy(input, text));
+            } else {
+                fallbackCopy(input, text);
+            }
+        }
+
+        function fallbackCopy(input, text) {
+            input.select();
+            document.execCommand('copy');
+            if (window.api && api.showToast) {
+                api.showToast('Barcode copied to clipboard: ' + text, 'info');
+            } else {
+                alert('Barcode copied: ' + text);
+            }
+        }
+    </script>
+</body>
+</html>

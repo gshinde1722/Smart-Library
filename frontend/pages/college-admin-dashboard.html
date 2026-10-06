@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Administration — Smart Library</title>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+                    <i class="fa-solid fa-university"></i>
+                </div>
+                <div>
+                    <span class="fw-bold">Smart Library</span>
+                    <span class="sidebar-role-badge">College Dean</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav nav flex-column" role="tablist">
+                <div class="sidebar-nav-label">Institutional Management</div>
+                <button class="sidebar-link active" data-bs-toggle="pill" data-bs-target="#tab-students" type="button" role="tab" aria-selected="true" onclick="loadStudents()">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Students Directory</span>
+                </button>
+                <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#tab-librarians" type="button" role="tab" aria-selected="false" onclick="loadLibrarians()">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Library Staff</span>
+                </button>
+                <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#tab-inventory" type="button" role="tab" aria-selected="false" onclick="loadInventory()">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Catalog & Inventory</span>
+                </button>
+                <button class="sidebar-link" data-bs-toggle="pill" data-bs-target="#tab-circulation" type="button" role="tab" aria-selected="false" onclick="loadTransactions()">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Circulation Audit</span>
+                </button>
+
+                <div class="sidebar-nav-label">Navigation</div>
+                <a class="sidebar-link" href="/index.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Public Home</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user-pill">
+                    <div class="user-avatar" id="avatarInitials">CA</div>
+                    <div class="user-info">
+                        <div class="user-name" id="navAdminName">Loading...</div>
+                        <div class="user-role" id="navCollegeTitle">College Administration</div>
+                    </div>
+                    <button class="btn btn-link text-secondary p-0 ms-auto" title="Sign Out" onclick="api.logout()">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="app-main">
+            <!-- Header Bar -->
+            <header class="main-header">
+                <div>
+                    <h5 class="fw-bold mb-0 text-dark" id="collegeHeaderName">College Dashboard</h5>
+                    <small class="text-muted" id="collegeSubDetails">Managing library staff, students, inventory, and circulation metrics.</small>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-primary-navy btn-sm" data-bs-toggle="modal" data-bs-target="#addLibrarianModal">
+                        <i class="fa-solid fa-user-plus me-1"></i> Add Librarian
+                    </button>
+                    <button class="btn btn-outline-neutral btn-sm" onclick="loadAllCollegeData()">
+                        <i class="fa-solid fa-rotate-right me-1 text-muted"></i> Refresh
+                    </button>
+                    <button class="btn btn-outline-neutral btn-sm" onclick="api.logout()">
+                        <i class="fa-solid fa-arrow-right-from-bracket me-1 text-muted"></i> Sign Out
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="page-content">
+
+                <!-- 8 Institutional Metrics -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stat-card-modern">
+                            <div class="stat-meta">
+                                <div class="stat-icon-wrapper bg-primary text-white"><i class="fa-solid fa-users"></i></div>
+                                <span class="stat-badge">Students</span>
+                            </div>
+                            <div class="stat-number" id="statStudents">0</div>
+                            <div class="stat-title">Enrolled Students</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stat-card-modern">
+                            <div class="stat-meta">
+                                <div class="stat-icon-wrapper bg-info text-dark"><i class="fa-solid fa-user-tie"></i></div>
+                                <span class="stat-badge">Staff</span>
+                            </div>
+                            <div class="stat-number" id="statLibrarians">0</div>
+                            <div class="stat-title">Librarians & Staff</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stat-card-modern">
+                            <div class="stat-meta">
+                                <div class="stat-icon-wrapper bg-success text-white"><i class="fa-solid fa-book"></i></div>
+                                <span class="stat-badge">Catalog</span>
+                            </div>
+                            <div class="stat-number" id="statBooks">0</div>
+                            <div class="stat-title">Book Titles</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stat-card-modern">
+                            <div class="stat-meta">
+                                <div class="stat-icon-wrapper bg-secondary text-white"><i class="fa-solid fa-barcode"></i></div>
+                                <span class="stat-badge">Copies</span>
+                            </div>
+                            <div class="stat-number" id="statCopies">0</div>
+                            <div class="stat-title">Total Physical Copies</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stat-card-modern">
+                            <div class="stat-meta">
+                                <div class="stat-icon-wrapper bg-success text-white"><i class="fa-solid fa-circle-check"></i></div>
+                                <span class="stat-badge">Available</span>
+                            </div>
+                            <div class="stat-number text-success" id="statAvailableCopies">0</div>
+                            <div class="stat-title">Available On Shelf</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stat-card-modern">
+                            <div class="stat-meta">
+                                <div class="stat-icon-wrapper bg-warning text-dark"><i class="fa-solid fa-hand-holding-hand"></i></div>
+                                <span class="stat-badge">Issued</span>
+                            </div>
+                            <div class="stat-number text-warning" id="statIssuedCopies">0</div>
+                            <div class="stat-title">Issued Copies</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stat-card-modern">
+                            <div class="stat-meta">
+                                <div class="stat-icon-wrapper bg-danger text-white"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <span class="stat-badge">Alert</span>
+                            </div>
+                            <div class="stat-number text-danger" id="statOverdue">0</div>
+                            <div class="stat-title">Overdue Loans</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="stat-card-modern">
+                            <div class="stat-meta">
+                                <div class="stat-icon-wrapper bg-primary text-white"><i class="fa-solid fa-receipt"></i></div>
+                                <span class="stat-badge">Audit</span>
+                            </div>
+                            <div class="stat-number" id="statTotalLoans">0</div>
+                            <div class="stat-title">Total Transactions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-content" id="adminTabsContent">
+
+                    <!-- TAB 1: STUDENTS DIRECTORY -->
+                    <div class="tab-pane fade show active" id="tab-students" role="tabpanel">
+                        <div class="app-card">
+                            <div class="app-card-header flex-column flex-md-row gap-2">
+                                <h6 class="app-card-title mb-0">
+                                    <i class="fa-solid fa-users text-primary me-2"></i>Enrolled Students in College
+                                </h6>
+                                <div class="input-group input-group-sm" style="max-width: 320px;">
+                                    <input type="text" id="adminStudentSearch" class="form-control" placeholder="Search student name or ID..." onkeyup="if(event.key==='Enter') loadStudents()">
+                                    <button class="btn btn-outline-neutral" onclick="loadStudents()"><i class="fa-solid fa-search text-muted"></i></button>
+                                </div>
+                            </div>
+                            <div class="p-0">
+                                <div class="table-responsive">
+                                    <table class="table-modern">
+                                        <thead>
+                                            <tr>
+                                                <th>Student ID</th>
+                                                <th>Full Name</th>
+                                                <th>Barcode Identifier</th>
+                                                <th>Department / Branch</th>
+                                                <th>Active Loans</th>
+                                                <th>Account Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="studentsTableBody">
+                                            <tr><td colspan="7" class="text-center py-4 text-muted">Loading students...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: LIBRARIANS -->
+                    <div class="tab-pane fade" id="tab-librarians" role="tabpanel">
+                        <div class="app-card">
+                            <div class="app-card-header">
+                                <h6 class="app-card-title">
+                                    <i class="fa-solid fa-user-tie text-info me-2"></i>Librarians & Library Staff
+                                </h6>
+                                <button class="btn btn-sm btn-accent" data-bs-toggle="modal" data-bs-target="#addLibrarianModal">
+                                    <i class="fa-solid fa-plus me-1"></i> Add Librarian
+                                </button>
+                            </div>
+                            <div class="p-0">
+                                <div class="table-responsive">
+                                    <table class="table-modern">
+                                        <thead>
+                                            <tr>
+                                                <th>Staff ID</th>
+                                                <th>Full Name</th>
+                                                <th>Username</th>
+                                                <th>Phone</th>
+                                                <th>Role</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="librariansTableBody">
+                                            <tr><td colspan="6" class="text-center py-4 text-muted">Loading librarians...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: INVENTORY -->
+                    <div class="tab-pane fade" id="tab-inventory" role="tabpanel">
+                        <div class="app-card">
+                            <div class="app-card-header">
+                                <h6 class="app-card-title">
+                                    <i class="fa-solid fa-boxes-stacked text-success me-2"></i>Catalog & Physical Copies Inventory
+                                </h6>
+                                <button class="btn btn-sm btn-outline-neutral" onclick="loadInventory()">
+                                    <i class="fa-solid fa-rotate-right me-1 text-muted"></i> Refresh
+                                </button>
+                            </div>
+                            <div class="p-0">
+                                <div class="table-responsive">
+                                    <table class="table-modern">
+                                        <thead>
+                                            <tr>
+                                                <th>Title</th>
+                                                <th>Author</th>
+                                                <th>Category</th>
+                                                <th>ISBN</th>
+                                                <th>Total Copies</th>
+                                                <th>Available</th>
+                                                <th>Issued</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="inventoryTableBody">
+                                            <tr><td colspan="7" class="text-center py-4 text-muted">Loading catalog...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: CIRCULATION AUDIT -->
+                    <div class="tab-pane fade" id="tab-circulation" role="tabpanel">
+                        <div class="app-card">
+                            <div class="app-card-header">
+                                <h6 class="app-card-title">
+                                    <i class="fa-solid fa-receipt text-warning me-2"></i>College Circulation & Loan Records
+                                </h6>
+                                <button class="btn btn-sm btn-outline-neutral" onclick="loadTransactions()">
+                                    <i class="fa-solid fa-rotate-right me-1 text-muted"></i> Refresh
+                                </button>
+                            </div>
+                            <div class="p-0">
+                                <div class="table-responsive">
+                                    <table class="table-modern">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Book Title</th>
+                                                <th>Student Borrower</th>
+                                                <th>Barcode</th>
+                                                <th>Issue Date</th>
+                                                <th>Due Date</th>
+                                                <th>Return Date</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="transactionsTableBody">
+                                            <tr><td colspan="8" class="text-center py-4 text-muted">Loading transactions...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: Add Librarian -->
+    <div class="modal fade" id="addLibrarianModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom py-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <h5 class="modal-title fw-bold text-dark mb-0">Create Librarian Account</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="addLibrarianForm" onsubmit="saveNewLibrarian(event)">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small text-dark">Full Legal Name <span class="text-danger">*</span></label>
+                            <input type="text" id="libFullName" class="form-control" placeholder="e.g. Ramesh Joshi" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small text-dark">Username <span class="text-danger">*</span></label>
+                            <input type="text" id="libUsername" class="form-control" placeholder="e.g. ramesh.joshi" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small text-dark">Password (min 6 characters) <span class="text-danger">*</span></label>
+                            <input type="password" id="libPassword" class="form-control" minlength="6" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small text-dark">Staff / Employee ID</label>
+                            <input type="text" id="libEmpId" class="form-control" placeholder="e.g. LIB-002">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small text-dark">Phone Number</label>
+                            <input type="text" id="libPhone" class="form-control" placeholder="e.g. +91 9876500005">
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-accent py-2">
+                                <i class="fa-solid fa-check me-1"></i> Register Librarian
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script>
+        if (!api.checkAuth(['ROLE_COLLEGE_ADMIN'])) {
+            // will redirect if not college admin
+        }
+
+        const currentUser = api.getUser();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('navAdminName').textContent = currentUser.fullName;
+            document.getElementById('navCollegeTitle').textContent = currentUser.collegeName;
+            document.getElementById('collegeHeaderName').textContent = currentUser.collegeName;
+            document.getElementById('collegeSubDetails').textContent = 
+                `Code: ${currentUser.collegeCode} | Multi-Tenant Isolated Library Database`;
+
+            const initials = currentUser.fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            const avatarEl = document.getElementById('avatarInitials');
+            if (avatarEl) avatarEl.textContent = initials || 'CA';
+
+            loadAllCollegeData();
+        });
+
+        async function loadAllCollegeData() {
+            await loadDashboardStats();
+            loadStudents();
+        }
+
+        async function loadDashboardStats() {
+            try {
+                const res = await api.get('/college-admin/dashboard');
+                const s = res.data;
+                document.getElementById('statStudents').textContent = s.totalStudents;
+                document.getElementById('statLibrarians').textContent = s.totalLibrarians;
+                document.getElementById('statBooks').textContent = s.totalBooks;
+                document.getElementById('statCopies').textContent = s.totalCopies;
+                document.getElementById('statAvailableCopies').textContent = s.availableCopies;
+                document.getElementById('statIssuedCopies').textContent = s.issuedCopies;
+                document.getElementById('statOverdue').textContent = s.overdueLoans;
+                document.getElementById('statTotalLoans').textContent = s.totalLoansHistory;
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // STUDENTS MANAGEMENT
+        async function loadStudents() {
+            const search = document.getElementById('adminStudentSearch').value.trim();
+            const tbody = document.getElementById('studentsTableBody');
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm text-primary"></div> Loading students...</td></tr>';
+
+            try {
+                const url = search ? `/college-admin/students?search=${encodeURIComponent(search)}` : '/college-admin/students';
+                const res = await api.get(url);
+                const students = res.data || [];
+
+                if (students.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No students registered in this college.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = students.map(s => `
+                    <tr>
+                        <td><strong>${s.studentIdNumber}</strong></td>
+                        <td class="fw-semibold text-dark">${s.fullName}</td>
+                        <td><code>${s.studentBarcode}</code></td>
+                        <td>${s.department || 'N/A'} (${s.yearOfStudy || ''})</td>
+                        <td><span class="badge ${s.activeLoansCount > 0 ? 'bg-warning text-dark' : 'bg-light text-dark'}">${s.activeLoansCount} / ${s.maxBooksAllowed}</span></td>
+                        <td><span class="badge badge-status-available">Active</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-neutral" onclick="toggleStudentStatus(${s.id}, '${s.fullName.replace(/'/g, "\\'")}')">
+                                Toggle Status
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-danger py-3 text-center">Error: ${err.message}</td></tr>`;
+            }
+        }
+
+        async function toggleStudentStatus(studentId, name) {
+            try {
+                await api.patch(`/college-admin/students/${studentId}/toggle-status`);
+                api.showToast(`Status updated for student ${name}`, 'success');
+                loadStudents();
+            } catch (err) {
+                api.showToast('Failed to update status: ' + err.message, 'danger');
+            }
+        }
+
+        // LIBRARIANS MANAGEMENT
+        async function loadLibrarians() {
+            const tbody = document.getElementById('librariansTableBody');
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm text-primary"></div> Loading librarians...</td></tr>';
+
+            try {
+                const res = await api.get('/college-admin/librarians');
+                const librarians = res.data || [];
+
+                if (librarians.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No librarians assigned yet. Click "Add Librarian" to register staff.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = librarians.map(l => `
+                    <tr>
+                        <td><strong>${l.employeeId || 'STAFF'}</strong></td>
+                        <td class="fw-semibold text-dark">${l.fullName}</td>
+                        <td><code>${l.username}</code></td>
+                        <td>${l.phone || 'N/A'}</td>
+                        <td><span class="badge badge-status-available">Librarian</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-neutral text-danger" onclick="deleteLibrarian(${l.id}, '${l.fullName.replace(/'/g, "\\'")}')">
+                                <i class="fa-solid fa-trash me-1"></i> Remove
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-danger py-3 text-center">Error: ${err.message}</td></tr>`;
+            }
+        }
+
+        async function saveNewLibrarian(e) {
+            e.preventDefault();
+            const payload = {
+                fullName: document.getElementById('libFullName').value.trim(),
+                username: document.getElementById('libUsername').value.trim(),
+                password: document.getElementById('libPassword').value,
+                employeeId: document.getElementById('libEmpId').value.trim(),
+                phone: document.getElementById('libPhone').value.trim()
+            };
+
+            try {
+                await api.post('/college-admin/librarians', payload);
+                api.showToast(`Librarian account created successfully!`, 'success');
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('addLibrarianModal')).hide();
+                document.getElementById('addLibrarianForm').reset();
+                loadLibrarians();
+                loadDashboardStats();
+            } catch (err) {
+                api.showToast('Failed to create librarian: ' + err.message, 'danger');
+            }
+        }
+
+        async function deleteLibrarian(id, name) {
+            if (!confirm(`Are you sure you want to remove librarian ${name}?`)) return;
+            try {
+                await api.delete(`/college-admin/librarians/${id}`);
+                api.showToast(`Librarian ${name} removed.`, 'info');
+                loadLibrarians();
+                loadDashboardStats();
+            } catch (err) {
+                api.showToast('Failed to remove librarian: ' + err.message, 'danger');
+            }
+        }
+
+        // INVENTORY
+        async function loadInventory() {
+            const tbody = document.getElementById('inventoryTableBody');
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm text-primary"></div> Loading inventory...</td></tr>';
+
+            try {
+                const res = await api.get('/college-admin/books');
+                const books = res.data || [];
+
+                if (books.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No books cataloged in this college library yet.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = books.map(b => {
+                    const issuedCopies = b.totalCopies - b.availableCopies;
+                    return `
+                        <tr>
+                            <td class="fw-bold text-dark">${b.title}</td>
+                            <td>${b.author}</td>
+                            <td><span class="badge bg-light text-dark border">${b.category || 'General'}</span></td>
+                            <td><small class="text-muted font-monospace">${b.isbn || 'N/A'}</small></td>
+                            <td><strong>${b.totalCopies}</strong></td>
+                            <td><span class="badge badge-status-available">${b.availableCopies}</span></td>
+                            <td><span class="badge badge-status-issued">${issuedCopies}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-danger py-3 text-center">Error: ${err.message}</td></tr>`;
+            }
+        }
+
+        // TRANSACTIONS
+        async function loadTransactions() {
+            const tbody = document.getElementById('transactionsTableBody');
+            tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm text-primary"></div> Loading circulation audit...</td></tr>';
+
+            try {
+                const res = await api.get('/college-admin/loans');
+                const loans = res.data || [];
+
+                if (loans.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No circulation records found.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = loans.map(l => {
+                    let badgeClass = 'badge-status-issued';
+                    if (l.status === 'RETURNED') badgeClass = 'badge-status-available';
+                    else if (l.overdue) badgeClass = 'badge-status-lost';
+
+                    return `
+                        <tr>
+                            <td>#${l.id}</td>
+                            <td class="fw-bold text-dark">${l.bookTitle}</td>
+                            <td>${l.studentName} <small class="text-muted">(${l.studentIdNumber})</small></td>
+                            <td><code>${l.copyBarcode}</code></td>
+                            <td>${l.issueDate}</td>
+                            <td>${l.dueDate}</td>
+                            <td>${l.returnDate || '<span class="text-muted">Active</span>'}</td>
+                            <td><span class="badge ${badgeClass}">${l.status}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-danger py-3 text-center">Error: ${err.message}</td></tr>`;
+            }
+        }
+    </script>
+</body>
+</html>

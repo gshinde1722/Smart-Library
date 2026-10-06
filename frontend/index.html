@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library — Modern Academic Library Management Platform</title>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Public Navigation Bar -->
+    <nav class="public-navbar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <!-- Brand Logo -->
+                <a class="navbar-brand text-decoration-none" href="/index.html">
+                    <div class="brand-icon-box">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <span>Smart Library</span>
+                </a>
+
+                <!-- Nav Links (Desktop) -->
+                <ul class="nav d-none d-lg-flex align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#colleges">Institutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                </ul>
+
+                <!-- Action Buttons / Session Menu -->
+                <div class="d-flex align-items-center gap-2" id="navAuthActions">
+                    <button class="btn btn-outline-neutral btn-sm px-3" data-bs-toggle="modal" data-bs-target="#collegeRegisterModal">
+                        <i class="fa-solid fa-building-columns me-1 text-muted"></i> Register College
+                    </button>
+                    <button class="btn btn-accent btn-sm px-3" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fa-solid fa-arrow-right-to-bracket me-1"></i> Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-wrapper">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <!-- Hero Left: Text & CTA -->
+                <div class="col-lg-6">
+                    <div class="hero-pill">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Institutional Library Management System</span>
+                    </div>
+                    <h1 class="hero-title">
+                        A smarter way to manage your college library.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Search books, manage physical copies, issue and return books with barcode automation, and keep your library organized from one unified platform.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap align-items-center">
+                        <a href="#features" class="btn btn-primary-navy px-4 py-2 fw-semibold">
+                            Explore Features
+                        </a>
+                        <button class="btn btn-accent px-4 py-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fa-solid fa-arrow-right-to-bracket me-2"></i> Sign In
+                        </button>
+                        <button class="btn btn-outline-neutral px-3 py-2 text-muted" data-bs-toggle="modal" data-bs-target="#studentRegisterModal">
+                            <i class="fa-solid fa-user-plus me-1"></i> Student Sign Up
+                        </button>
+                    </div>
+
+                    <!-- Trust indicators -->
+                    <div class="d-flex align-items-center gap-4 mt-4 pt-3 border-top border-light-subtle text-muted small">
+                        <div><i class="fa-solid fa-shield-halved text-success me-1"></i> Role-Based Access</div>
+                        <div><i class="fa-solid fa-barcode text-primary me-1"></i> Barcode Powered</div>
+                        <div><i class="fa-solid fa-cloud text-info me-1"></i> Multi-Tenant Isolation</div>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Clean Academic Graphic -->
+                <div class="col-lg-6">
+                    <div class="hero-graphic-card position-relative">
+                        <!-- Top-Right Floating Badge -->
+                        <div class="hero-float-badge badge-top-right">
+                            <div class="stat-icon-sm bg-success text-white rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                                <i class="fa-solid fa-check fs-6"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold small text-dark">Instant Circulation</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">1-Second Barcode Scan</div>
+                            </div>
+                        </div>
+
+                        <!-- SVG Graphic (Academic Library & Circulation Illustration) -->
+                        <svg viewBox="0 0 500 340" class="w-100 h-auto" xmlns="http://www.w3.org/2000/svg" style="max-height: 340px;">
+                            <defs>
+                                <linearGradient id="shelfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#E2E8F0"/>
+                                    <stop offset="100%" stop-color="#CBD5E1"/>
+                                </linearGradient>
+                                <linearGradient id="bookBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#2563EB"/>
+                                    <stop offset="100%" stop-color="#1D4ED8"/>
+                                </linearGradient>
+                                <linearGradient id="bookNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#1E3A5F"/>
+                                    <stop offset="100%" stop-color="#0F172A"/>
+                                </linearGradient>
+                                <linearGradient id="bookAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F59E0B"/>
+                                    <stop offset="100%" stop-color="#D97706"/>
+                                </linearGradient>
+                                <linearGradient id="bookTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0D9488"/>
+                                    <stop offset="100%" stop-color="#0F766E"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Background Wall / Desk Surface -->
+                            <rect x="20" y="270" width="460" height="12" rx="6" fill="url(#shelfGrad)"/>
+                            <rect x="40" y="150" width="420" height="10" rx="5" fill="url(#shelfGrad)"/>
+
+                            <!-- Top Bookshelf Row -->
+                            <rect x="70" y="55" width="22" height="95" rx="3" fill="url(#bookNavy)"/>
+                            <rect x="74" y="65" width="14" height="4" rx="1" fill="#FFFFFF" opacity="0.6"/>
+                            <rect x="74" y="75" width="14" height="4" rx="1" fill="#FFFFFF" opacity="0.6"/>
+
+                            <rect x="96" y="45" width="28" height="105" rx="3" fill="url(#bookBlue)"/>
+                            <rect x="101" y="60" width="18" height="6" rx="1" fill="#FFFFFF" opacity="0.7"/>
+
+                            <rect x="128" y="70" width="20" height="80" rx="3" fill="url(#bookAmber)"/>
+                            
+                            <rect x="152" y="60" width="25" height="90" rx="3" fill="url(#bookTeal)"/>
+                            <rect x="156" y="72" width="17" height="4" rx="1" fill="#FFFFFF" opacity="0.6"/>
+
+                            <!-- Leaning book -->
+                            <g transform="translate(182, 60) rotate(14)">
+                                <rect x="0" y="0" width="24" height="90" rx="3" fill="#64748B"/>
+                            </g>
+
+                            <!-- Desktop / Lower Section: Digital Circulation Hub -->
+                            <!-- Digital Tablet / Barcode Terminal Mockup -->
+                            <rect x="230" y="165" width="220" height="105" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                            <!-- Tablet header bar -->
+                            <rect x="230" y="165" width="220" height="24" rx="8" fill="#1E3A5F"/>
+                            <circle cx="245" cy="177" r="3" fill="#EF4444"/>
+                            <circle cx="255" cy="177" r="3" fill="#F59E0B"/>
+                            <circle cx="265" cy="177" r="3" fill="#10B981"/>
+                            <text x="280" y="181" font-family="Inter, sans-serif" font-size="9" fill="#FFFFFF" font-weight="600">Circulation Station</text>
+
+                            <!-- Barcode scan target representation -->
+                            <rect x="245" y="200" width="110" height="32" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+                            <!-- Barcode lines -->
+                            <line x1="255" y1="205" x2="255" y2="225" stroke="#1E3A5F" stroke-width="3"/>
+                            <line x1="262" y1="205" x2="262" y2="225" stroke="#1E3A5F" stroke-width="1.5"/>
+                            <line x1="267" y1="205" x2="267" y2="225" stroke="#1E3A5F" stroke-width="4"/>
+                            <line x1="275" y1="205" x2="275" y2="225" stroke="#1E3A5F" stroke-width="2"/>
+                            <line x1="282" y1="205" x2="282" y2="225" stroke="#1E3A5F" stroke-width="1.5"/>
+                            <line x1="288" y1="205" x2="288" y2="225" stroke="#1E3A5F" stroke-width="3.5"/>
+                            <line x1="296" y1="205" x2="296" y2="225" stroke="#1E3A5F" stroke-width="2"/>
+                            <line x1="303" y1="205" x2="303" y2="225" stroke="#1E3A5F" stroke-width="1"/>
+                            <line x1="308" y1="205" x2="308" y2="225" stroke="#1E3A5F" stroke-width="3"/>
+                            <line x1="316" y1="205" x2="316" y2="225" stroke="#1E3A5F" stroke-width="2"/>
+                            <line x1="322" y1="205" x2="322" y2="225" stroke="#1E3A5F" stroke-width="3.5"/>
+                            <line x1="330" y1="205" x2="330" y2="225" stroke="#1E3A5F" stroke-width="1.5"/>
+                            <line x1="336" y1="205" x2="336" y2="225" stroke="#1E3A5F" stroke-width="2.5"/>
+                            <line x1="344" y1="205" x2="344" y2="225" stroke="#1E3A5F" stroke-width="2"/>
+
+                            <!-- Laser Scan Beam -->
+                            <line x1="242" y1="215" x2="358" y2="215" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="3,1"/>
+
+                            <!-- Verified Badge inside terminal -->
+                            <rect x="365" y="200" width="72" height="32" rx="4" fill="#DCFCE7"/>
+                            <text x="375" y="215" font-family="Inter, sans-serif" font-size="9" fill="#15803D" font-weight="700">STATUS</text>
+                            <text x="375" y="226" font-family="Inter, sans-serif" font-size="8" fill="#166534">Available</text>
+
+                            <!-- Bottom Terminal Row: Due Date details -->
+                            <text x="245" y="250" font-family="Inter, sans-serif" font-size="9" fill="#64748B">Loan Duration: 14 Days</text>
+                            <text x="365" y="250" font-family="Inter, sans-serif" font-size="9" fill="#2563EB" font-weight="600">Auto-Logged</text>
+
+                            <!-- Bottom Desk Stack of 3 Books -->
+                            <rect x="55" y="248" width="130" height="22" rx="3" fill="url(#bookNavy)"/>
+                            <rect x="65" y="228" width="115" height="20" rx="3" fill="url(#bookBlue)"/>
+                            <rect x="80" y="210" width="95" height="18" rx="3" fill="url(#bookAmber)"/>
+                        </svg>
+
+                        <!-- Bottom-Left Floating Badge -->
+                        <div class="hero-float-badge badge-bottom-left">
+                            <div class="stat-icon-sm bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                                <i class="fa-solid fa-building-columns fs-6"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold small text-dark">Multi-Tenant Isolation</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Independent Campus Libraries</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container my-5">
+
+        <!-- SECTION: Core Features (6 Cards) -->
+        <section id="features" class="py-4 mb-5">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-1 rounded-pill mb-2 fw-semibold">
+                    Platform Capabilities
+                </span>
+                <h2 class="fw-bold mb-2">Designed for Academic Excellence</h2>
+                <p class="text-muted mx-auto" style="max-width: 620px;">
+                    Smart Library streamlines every step of campus book circulation, cataloging, and administrative governance.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h5 class="feature-title">Easy Book Search</h5>
+                        <p class="feature-desc">
+                            Real-time catalog search across title, author, category, and ISBN. Students instantly see available copies and shelf locations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-barcode"></i>
+                        </div>
+                        <h5 class="feature-title">Barcode-Based Circulation</h5>
+                        <p class="feature-desc">
+                            High-speed desk checkout using device cameras or physical USB barcode scanners. Eliminates manual record registers completely.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h5 class="feature-title">Student Book Tracking</h5>
+                        <p class="feature-desc">
+                            Every student gets a unique digital library barcode, live loan counters, return countdowns, and historical borrowing records.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-book-journal-whills"></i>
+                        </div>
+                        <h5 class="feature-title">Librarian Management</h5>
+                        <p class="feature-desc">
+                            Granular inventory controls: create unique physical copies, track copy conditions (Available, Issued, Lost), and audit circulation.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <h5 class="feature-title">Multi-College Support</h5>
+                        <p class="feature-desc">
+                            Strict tenant data isolation ensures each college operates its own independent catalog, staff directory, and student database.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h5 class="feature-title">Library Statistics</h5>
+                        <p class="feature-desc">
+                            Actionable analytics on daily issues, overdue trends, active readers, and inventory utilization across all campus departments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: How It Works (3 Steps) -->
+        <section id="how-it-works" class="py-4 mb-5 border-top pt-5">
+            <div class="text-center mb-5">
+                <span class="badge bg-secondary bg-opacity-10 text-secondary border px-3 py-1 rounded-pill mb-2 fw-semibold">
+                    Simplified Workflow
+                </span>
+                <h2 class="fw-bold mb-2">How Smart Library Works</h2>
+                <p class="text-muted mx-auto" style="max-width: 580px;">
+                    Three effortless steps from discovery to automated return tracking.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-num">01</div>
+                        <h5 class="fw-bold mb-2">Find a Book</h5>
+                        <p class="text-muted small mb-0">
+                            Search the online catalog by title, author, or category to confirm copy availability and view location shelf numbers.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-num">02</div>
+                        <h5 class="fw-bold mb-2">Borrow with Barcode</h5>
+                        <p class="text-muted small mb-0">
+                            Present your student digital barcode at the library counter. The librarian scans your card and the book copy to issue in seconds.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-num">03</div>
+                        <h5 class="fw-bold mb-2">Track & Return</h5>
+                        <p class="text-muted small mb-0">
+                            Monitor your 14-day loan window from your student portal. Return the book at any circulation desk for an instant barcode check-in.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Participating Colleges -->
+        <section id="colleges" class="py-4 mb-5 border-top pt-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-1 rounded-pill mb-2 fw-semibold">
+                        Directory
+                    </span>
+                    <h2 class="fw-bold mb-1">Participating Institutions</h2>
+                    <p class="text-muted mb-0">Affiliated colleges utilizing Smart Library infrastructure.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-neutral btn-sm px-3" onclick="loadPublicColleges()">
+                        <i class="fa-solid fa-rotate-right me-1 text-muted"></i> Refresh
+                    </button>
+                    <button class="btn btn-accent btn-sm px-3" data-bs-toggle="modal" data-bs-target="#collegeRegisterModal">
+                        <i class="fa-solid fa-plus me-1"></i> Register Your College
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-4" id="publicCollegesContainer">
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <div class="text-muted mt-2 small">Loading affiliated colleges...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: About Platform -->
+        <section id="about" class="py-4 mb-5 border-top pt-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="badge bg-info bg-opacity-10 text-dark border px-3 py-1 rounded-pill mb-2 fw-semibold">
+                        About The Platform
+                    </span>
+                    <h2 class="fw-bold mb-3">Modernizing Academic Library Infrastructure</h2>
+                    <p class="text-muted mb-3 leading-relaxed">
+                        Smart Library provides higher education institutions with a modern, high-reliability alternative to outdated manual registers and legacy desk software.
+                    </p>
+                    <p class="text-muted mb-4 leading-relaxed">
+                        With native barcode circulation, comprehensive multi-tenant isolation, automated overdue calculations, and intuitive dashboards tailored for Students, Librarians, and College Administrators, Smart Library ensures zero lost books and effortless campus audits.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="border rounded p-3 bg-white">
+                                <div class="fs-4 fw-bold text-primary mb-1">100%</div>
+                                <div class="text-muted small">Data Privacy & Isolation</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-3 bg-white">
+                                <div class="fs-4 fw-bold text-success mb-1">14 Days</div>
+                                <div class="text-muted small">Standard Loan Window</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="p-4 rounded-3 border bg-white shadow-sm">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-shield-check text-primary me-2"></i>Security & Compliance</h5>
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-3 text-muted small">
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="fa-solid fa-check text-success mt-1"></i>
+                                <span><strong>Stateless JWT Authentication:</strong> Industry-standard cryptographically signed bearer tokens for all protected requests.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="fa-solid fa-check text-success mt-1"></i>
+                                <span><strong>Role-Based Access Control:</strong> Strict boundaries between Students, Staff, College Deans, and Platform Governance.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="fa-solid fa-check text-success mt-1"></i>
+                                <span><strong>Multi-Tenant Data Partitioning:</strong> Queries automatically scoped by College ID preventing cross-institutional leakage.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="fa-solid fa-check text-success mt-1"></i>
+                                <span><strong>Comprehensive Audit Trail:</strong> Complete transaction history on book issues, returns, renewals, and copy condition updates.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Box -->
+        <section class="p-5 rounded-4 bg-primary text-white text-center mb-5" style="background: linear-gradient(135deg, #1E3A5F 0%, #152C48 100%) !important;">
+            <h2 class="fw-bold mb-2">Ready to modernize your campus library?</h2>
+            <p class="text-white-50 mx-auto mb-4" style="max-width: 580px;">
+                Onboard your college library in minutes or access your existing student and staff portal.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <button class="btn btn-accent px-4 py-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i> Sign In to Portal
+                </button>
+                <button class="btn btn-outline-light px-4 py-2" data-bs-toggle="modal" data-bs-target="#collegeRegisterModal">
+                    <i class="fa-solid fa-building-columns me-2"></i> Request College Affiliation
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Public Footer -->
+    <footer class="public-footer">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 mb-2">
+                        <div class="brand-icon-box" style="width: 28px; height: 28px; font-size: 0.9rem;">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <span class="fw-bold text-dark fs-5">Smart Library</span>
+                    </div>
+                    <p class="text-muted small mb-0">
+                        Multi-College Academic Library Management & Barcode Circulation Platform.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-flex justify-content-center justify-content-md-end gap-3 text-muted small mb-2">
+                        <a href="#home" class="text-muted text-decoration-none">Home</a>
+                        <span>•</span>
+                        <a href="#features" class="text-muted text-decoration-none">Features</a>
+                        <span>•</span>
+                        <a href="#colleges" class="text-muted text-decoration-none">Institutions</a>
+                        <span>•</span>
+                        <a href="#about" class="text-muted text-decoration-none">About</a>
+                    </div>
+                    <div class="text-muted" style="font-size: 0.8rem;">
+                        &copy; 2026 Smart Library Platform. All rights reserved.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: Unified Sign In -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom py-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h5 class="modal-title fw-bold text-dark mb-0">Sign In to Smart Library</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="loginAlert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small text-dark">Username or Official Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-user"></i></span>
+                                <input type="text" id="loginUsername" class="form-control" required placeholder="Enter your username">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small text-dark">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" id="loginPassword" class="form-control" required placeholder="Enter password">
+                            </div>
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" id="loginSubmitBtn" class="btn btn-accent py-2">
+                                <i class="fa-solid fa-arrow-right-to-bracket me-2"></i> Sign In
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Unobtrusive Evaluation Credentials Helper -->
+                    <div class="mt-4 pt-3 border-top">
+                        <details class="text-muted small">
+                            <summary class="cursor-pointer text-secondary fw-semibold">
+                                <i class="fa-solid fa-key me-1"></i> Quick Test Access (Role Selector)
+                            </summary>
+                            <div class="mt-2 p-2 bg-light rounded border">
+                                <div class="text-muted small mb-2">Select a pre-configured role to auto-populate credentials:</div>
+                                <div class="d-grid gap-1">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary text-start py-1" onclick="quickFillCredentials('student.apex', 'stu123')">
+                                        <i class="fa-solid fa-graduation-cap me-2 text-info"></i> Student: <code>student.apex</code>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary text-start py-1" onclick="quickFillCredentials('librarian.apex', 'lib123')">
+                                        <i class="fa-solid fa-book-reader me-2 text-success"></i> Librarian: <code>librarian.apex</code>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary text-start py-1" onclick="quickFillCredentials('admin.apex', 'admin123')">
+                                        <i class="fa-solid fa-building-columns me-2 text-primary"></i> College Admin: <code>admin.apex</code>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary text-start py-1" onclick="quickFillCredentials('superadmin', 'admin123')">
+                                        <i class="fa-solid fa-shield-halved me-2 text-danger"></i> Super Admin: <code>superadmin</code>
+                                    </button>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light py-2 px-4 d-flex justify-content-between">
+                    <span class="small text-muted">Student without an account? <a href="#" class="text-accent text-decoration-none fw-semibold" data-bs-toggle="modal" data-bs-target="#studentRegisterModal">Sign Up</a></span>
+                    <span class="small text-muted">New institution? <a href="#" class="text-accent text-decoration-none fw-semibold" data-bs-toggle="modal" data-bs-target="#collegeRegisterModal">Affiliate</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Student Registration -->
+    <div class="modal fade" id="studentRegisterModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom py-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem; background: var(--primary);">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <h5 class="modal-title fw-bold text-dark mb-0">Student Library Account Registration</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="registerAlert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+                    <form id="studentRegisterForm" onsubmit="handleStudentRegister(event)">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Select Your College <span class="text-danger">*</span></label>
+                                <select id="regCollegeSelect" class="form-select" required>
+                                    <option value="">-- Choose your College --</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Student ID / Roll Number <span class="text-danger">*</span></label>
+                                <input type="text" id="regStudentIdNumber" class="form-control" placeholder="e.g. STU-2024-055" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Full Legal Name <span class="text-danger">*</span></label>
+                                <input type="text" id="regFullName" class="form-control" placeholder="e.g. Rohan Kulkarni" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Username <span class="text-danger">*</span></label>
+                                <input type="text" id="regUsername" class="form-control" placeholder="e.g. rohan.kulkarni" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Password (min 6 characters) <span class="text-danger">*</span></label>
+                                <input type="password" id="regPassword" class="form-control" minlength="6" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Phone Number</label>
+                                <input type="text" id="regPhone" class="form-control" placeholder="e.g. +91 9876543210">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Department / Major</label>
+                                <input type="text" id="regDepartment" class="form-control" placeholder="e.g. Computer Science">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Year of Study</label>
+                                <select id="regYearOfStudy" class="form-select">
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year" selected>3rd Year</option>
+                                    <option value="4th Year">4th Year</option>
+                                    <option value="Postgraduate">Postgraduate</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" id="regSubmitBtn" class="btn btn-accent py-2">
+                                <i class="fa-solid fa-check me-2"></i> Complete Registration & Generate Digital ID Barcode
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: College Affiliation Request -->
+    <div class="modal fade" id="collegeRegisterModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom py-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem; background: var(--primary);">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <h5 class="modal-title fw-bold text-dark mb-0">Request Institution Affiliation</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="collegeReqAlert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+                    <form id="collegeReqForm" onsubmit="handleCollegeRequest(event)">
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold small text-dark">Official Institution Name <span class="text-danger">*</span></label>
+                                <input type="text" id="reqCollegeName" class="form-control" placeholder="e.g. Government College of Engineering, Pune" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Official Institutional Email <span class="text-danger">*</span></label>
+                                <input type="email" id="reqOfficialEmail" class="form-control" placeholder="e.g. library@gcoep.ac.in" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Official Website</label>
+                                <input type="url" id="reqWebsite" class="form-control" placeholder="https://www.gcoep.ac.in">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Requester Name <span class="text-danger">*</span></label>
+                                <input type="text" id="reqName" class="form-control" placeholder="e.g. Dr. Sudhir Agrawal" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold small text-dark">Designation / Role <span class="text-danger">*</span></label>
+                                <input type="text" id="reqRole" class="form-control" placeholder="e.g. Principal / Head Librarian" required>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label fw-semibold small text-dark">Contact Phone Number <span class="text-danger">*</span></label>
+                                <input type="text" id="reqContact" class="form-control" placeholder="e.g. +91 9822001122" required>
+                            </div>
+                        </div>
+                        <div class="alert alert-light border mt-3 small mb-0 text-muted">
+                            <i class="fa-solid fa-circle-info me-1 text-primary"></i>
+                            After submission, your affiliation request is reviewed by the Platform Administration. Upon verification, an isolated tenant library database and administrative Dean credentials will be provisioned.
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" id="collegeReqSubmitBtn" class="btn btn-primary-navy py-2">
+                                <i class="fa-solid fa-paper-plane me-2"></i> Submit Affiliation Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPublicColleges();
+
+            // Check if user is logged in: show clean dashboard button, NEVER "Logged in as: Demo User"
+            if (api.isLoggedIn()) {
+                const user = api.getUser();
+                if (user) {
+                    const navActions = document.getElementById('navAuthActions');
+                    if (navActions) {
+                        navActions.innerHTML = `
+                            <button class="btn btn-accent btn-sm px-3 fw-semibold" onclick="api.redirectByRole('${user.role}')">
+                                <i class="fa-solid fa-gauge me-1"></i> Dashboard
+                            </button>
+                            <button class="btn btn-outline-neutral btn-sm px-2" title="Sign Out" onclick="api.logout()">
+                                <i class="fa-solid fa-arrow-right-from-bracket text-muted"></i>
+                            </button>
+                        `;
+                    }
+                }
+            }
+        });
+
+        async function loadPublicColleges() {
+            const container = document.getElementById('publicCollegesContainer');
+            const selectEl = document.getElementById('regCollegeSelect');
+            try {
+                const res = await api.get('/colleges/public');
+                const colleges = res.data || [];
+
+                if (colleges.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-12 text-center py-4 text-muted">
+                            <i class="fa-solid fa-building-circle-exclamation fs-2 mb-2"></i>
+                            <p class="mb-0">No active affiliated colleges found. Submit an affiliation request to onboard your campus.</p>
+                        </div>
+                    `;
+                    selectEl.innerHTML = '<option value="">No active colleges available</option>';
+                    return;
+                }
+
+                container.innerHTML = colleges.map(c => `
+                    <div class="col-md-4 col-sm-6">
+                        <div class="college-card">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-2 py-1">${c.code}</span>
+                                <span class="badge badge-status-available">Active</span>
+                            </div>
+                            <h5 class="fw-bold mb-1 text-dark">${c.name}</h5>
+                            <div class="small text-muted mb-2"><i class="fa-solid fa-envelope me-1"></i>${c.officialEmail}</div>
+                            ${c.website ? `<div class="small text-secondary mb-3"><i class="fa-solid fa-globe me-1"></i><a href="${c.website}" target="_blank" class="text-decoration-none text-accent">${c.website}</a></div>` : '<div class="mb-3"></div>'}
+                            <button class="btn btn-sm btn-outline-neutral w-100 mt-auto" onclick="openStudentRegisterForCollege(${c.id}, '${c.name.replace(/'/g, "\\'")}')">
+                                <i class="fa-solid fa-user-plus me-1 text-primary"></i> Register as Student
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                selectEl.innerHTML = '<option value="">-- Choose your College --</option>' +
+                    colleges.map(c => `<option value="${c.id}">${c.name} (${c.code})</option>`).join('');
+
+            } catch (err) {
+                container.innerHTML = `<div class="col-12 alert alert-danger">Error loading colleges: ${err.message}</div>`;
+            }
+        }
+
+        function openStudentRegisterForCollege(collegeId, collegeName) {
+            const selectEl = document.getElementById('regCollegeSelect');
+            selectEl.value = collegeId;
+            const modal = new bootstrap.Modal(document.getElementById('studentRegisterModal'));
+            modal.show();
+        }
+
+        function quickFillCredentials(username, password) {
+            document.getElementById('loginUsername').value = username;
+            document.getElementById('loginPassword').value = password;
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const alertBox = document.getElementById('loginAlert');
+            alertBox.classList.add('d-none');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing in...';
+
+            try {
+                const res = await api.post('/auth/login', { username, password });
+                if (res.success && res.data) {
+                    api.setSession(res.data);
+                    submitBtn.innerHTML = '<i class="fa-solid fa-check me-2"></i> Success!';
+                    setTimeout(() => {
+                        api.redirectByRole(res.data.role);
+                    }, 400);
+                } else {
+                    throw new Error(res.message || 'Login failed');
+                }
+            } catch (err) {
+                alertBox.textContent = err.message || 'Invalid username or password';
+                alertBox.classList.remove('d-none');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket me-2"></i> Sign In';
+            }
+        }
+
+        async function handleStudentRegister(e) {
+            e.preventDefault();
+            const alertBox = document.getElementById('registerAlert');
+            alertBox.classList.add('d-none');
+            const submitBtn = document.getElementById('regSubmitBtn');
+
+            const payload = {
+                collegeId: parseInt(document.getElementById('regCollegeSelect').value),
+                studentIdNumber: document.getElementById('regStudentIdNumber').value.trim(),
+                fullName: document.getElementById('regFullName').value.trim(),
+                username: document.getElementById('regUsername').value.trim(),
+                password: document.getElementById('regPassword').value,
+                phone: document.getElementById('regPhone').value.trim(),
+                department: document.getElementById('regDepartment').value.trim(),
+                yearOfStudy: document.getElementById('regYearOfStudy').value
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating Account...';
+
+            try {
+                const res = await api.post('/auth/student-register', payload);
+                if (res.success && res.data) {
+                    api.setSession(res.data);
+                    submitBtn.innerHTML = '<i class="fa-solid fa-check me-2"></i> Registered!';
+                    setTimeout(() => {
+                        api.redirectByRole(res.data.role);
+                    }, 600);
+                }
+            } catch (err) {
+                alertBox.textContent = err.message || 'Registration failed';
+                alertBox.classList.remove('d-none');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-check me-2"></i> Complete Registration & Generate Digital ID Barcode';
+            }
+        }
+
+        async function handleCollegeRequest(e) {
+            e.preventDefault();
+            const alertBox = document.getElementById('collegeReqAlert');
+            alertBox.classList.add('d-none');
+            const submitBtn = document.getElementById('collegeReqSubmitBtn');
+
+            const payload = {
+                collegeName: document.getElementById('reqCollegeName').value.trim(),
+                officialEmail: document.getElementById('reqOfficialEmail').value.trim(),
+                collegeWebsite: document.getElementById('reqWebsite').value.trim(),
+                requesterName: document.getElementById('reqName').value.trim(),
+                requesterRole: document.getElementById('reqRole').value.trim(),
+                contactNumber: document.getElementById('reqContact').value.trim()
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Submitting Request...';
+
+            try {
+                const res = await api.post('/college-registration', payload);
+                alert('Affiliation request submitted successfully. The platform administration will review your request.');
+                bootstrap.Modal.getInstance(document.getElementById('collegeRegisterModal')).hide();
+                document.getElementById('collegeReqForm').reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane me-2"></i> Submit Affiliation Request';
+            } catch (err) {
+                alertBox.textContent = err.message || 'Request failed';
+                alertBox.classList.remove('d-none');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane me-2"></i> Submit Affiliation Request';
+            }
+        }
+    </script>
+</body>
+</html>
