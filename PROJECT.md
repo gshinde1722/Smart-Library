@@ -167,11 +167,43 @@ com.smartlibrary
   - 3-step "How It Works" workflow (Find a Book -> Borrow with Barcode -> Track & Return).
   - Directory of affiliated institutions fetching live from `/api/colleges/public`.
   - Clean modals for unified Sign In (with unobtrusive test credential selector for evaluation), Student Registration, and Institution Affiliation Requests.
-- **Modern Dashboard Experience:**
-  - Responsive collapsible sidebar navigation for all four roles (`student-dashboard.html`, `librarian-dashboard.html`, `college-admin-dashboard.html`, `super-admin-dashboard.html`).
-  - Color palette: `#1E3A5F` deep navy, `#2563EB` accent blue, `#F8FAFC` background, `#0F172A` text, `#E2E8F0` borders, Inter typography.
-  - Standardized modern cards (`.stat-card-modern`), badge system (`.badge-status-available`, `.badge-status-issued`, `.badge-status-lost`), and clean tables (`.table-modern`).
-  - Full hardware USB and optical camera barcode station integration preserved across circulation desks.
+- **UI Redesign Phase 1 (Global Design System):**
+  - Theme: Forest Green (`#145A4A`, `#0F3D34`) + Warm Ivory (`#F7F5EF`, `#FFFFFF`, `#EEF5F1`, `#D6DDD9`) + Gold accent (`#B08A4A`).
+  - Typography: Inter with high contrast hierarchy and Newsreader for editorial brand titles.
+  - Component standardizations: `.app-card`, `.stat-card-modern`, `.table-modern`, `.btn-primary-forest`, `.btn-outline-neutral`, status badges (`.badge-status-*`).
+  - Verified across all 4 roles (Student, Librarian, College Admin, Super Admin) with 0 errors.
+
+- **UI Redesign Phase 2 (Student Experience Polish):**
+  - Polished `pages/student-dashboard.html` without breaking any existing JavaScript or backend hooks.
+  - **Header & Navigation**: Institutional student portal header with status badge, live campus display, quick Sign Out, and mobile hamburger drawer.
+  - **Digital Library Pass**: Clean ID card design with student roll, department, high-contrast monospace barcode display, and one-click copy button (`copyBarcode()`).
+  - **Standardized Metric Cards**: 4 metric cards (Currently Issued, Total Borrowed, Overdue Books, Max Limit Quota) with hover elevation and theme iconography.
+  - **My Books Tab**: Clear table listing of current loans with status badges and illustrated empty state directing to catalog.
+  - **Catalog Search Tab**: Prominent search bar with real-time category filtering, Search and Reset actions, clean results table, and detailed Book Modal showing physical shelf copies.
+  - **Borrowing History Tab**: Structured audit table tracking returned loans and due dates.
+  - **Student Profile Tab**: Two-column layout cleanly separating Institutional Credentials (read-only) and Personal/Academic details with live form save.
+  - **Automated Verification**: End-to-end headless browser test suite executed: 100% PASS, 0 console errors, 0 API errors.
+
+- **UI Redesign Phase 3 (Librarian Experience Polish):**
+  - Polished `pages/librarian-dashboard.html` without modifying backend or business logic.
+  - **Header & Navigation**: Professional operations hub header with responsive hamburger drawer (`#sidebarToggle`), mobile close button (`#sidebarClose`), backdrop overlay (`#sidebarBackdrop`), and distinct Sign Out button.
+  - **Operational Metrics**: 6 standardized metric cards (Book Titles, Total Physical Copies, On Shelf Available, Active Circulating Loans, Overdue Alerts, Registered Patrons) with Forest Green + Warm Ivory color harmony.
+  - **Issue Book Workflow (3-Step Circulation Station)**:
+    - Step 1: Student Barcode or Roll Number input with monospace formatting, one-click sample link, verify student button, and Borrower Details card.
+    - Step 2: Physical Book-Copy Barcode input with monospace formatting, one-click sample link, verify copy button, and Book Copy Details card.
+    - Step 3: Loan Due Date selector (14-day calculation) and prominent Forest Green submit button (`#issueSubmitBtn`).
+    - Optical camera scanner viewport and hardware USB wedge auto-detection badge.
+  - **Return Book Workflow (Barcode Check-In Station)**:
+    - Physical Book-Copy Barcode input with monospace formatting, inspect loan button, one-click sample link, and Active Loan Verification card.
+    - Return remarks / condition input and prominent danger return button (`#returnSubmitBtn`) with darker red border.
+  - **Book Management & Physical Copies**:
+    - Polished catalog table with availability badges, copies count, and archive actions.
+    - Add Book Modal with clean typography and automatic transition to physical copy registration.
+    - Manage Copies Modal with inline barcode creation, shelf rack assignment, and "Select for Issue" quick action.
+  - **Student Directory**: Student search input, clean patron table, and instant "Issue Book" circulation action (`sendStudentToIssue`).
+  - **Active Loans & Overdue**: Table with overdue warning tags, filter toggles ("Overdue Only", "Show All Active"), and quick return trigger.
+  - **Transaction Audit Log**: Clean audit trail table tracking borrow/due/return dates and circulation remarks.
+  - **Automated Verification**: End-to-end headless browser test suite executed: 100% PASS on full Issue -> Return circulation loop, 0 console errors, 0 API errors.
 
 ---
 

@@ -20,16 +20,24 @@
 <body>
 
     <div class="app-container">
+        <!-- Sidebar Navigation Backdrop (Mobile) -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
+
         <!-- Sidebar Navigation -->
-        <aside class="app-sidebar">
-            <div class="sidebar-brand">
-                <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
-                    <i class="fa-solid fa-book-reader"></i>
+        <aside class="app-sidebar" id="appSidebar">
+            <div class="sidebar-brand justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="brand-icon-box" style="width: 34px; height: 34px; font-size: 1rem;">
+                        <i class="fa-solid fa-book-reader"></i>
+                    </div>
+                    <div>
+                        <div class="sidebar-brand-title">Smart Library</div>
+                        <span class="sidebar-role-badge">Librarian Desk</span>
+                    </div>
                 </div>
-                <div>
-                    <span class="fw-bold">Smart Library</span>
-                    <span class="sidebar-role-badge">Librarian Desk</span>
-                </div>
+                <button class="btn btn-link text-white d-lg-none p-1" id="sidebarClose" onclick="toggleSidebar()" aria-label="Close Navigation">
+                    <i class="fa-solid fa-xmark fs-5"></i>
+                </button>
             </div>
 
             <nav class="sidebar-nav nav flex-column" role="tablist">
@@ -86,12 +94,17 @@
         <div class="app-main">
             <!-- Header Bar -->
             <header class="main-header">
-                <div>
-                    <h5 class="fw-bold mb-0 text-dark">Circulation Management Hub</h5>
-                    <small class="text-muted">Issue, return, and catalog physical copies with automated barcode detection.</small>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-neutral btn-sm d-lg-none" id="sidebarToggle" type="button" onclick="toggleSidebar()" aria-label="Open Navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h5 class="fw-bold mb-0 text-dark">Circulation Management Hub</h5>
+                        <small class="text-muted">Issue, return, and catalog physical copies with automated barcode detection.</small>
+                    </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button class="btn btn-primary-navy btn-sm" data-bs-toggle="modal" data-bs-target="#addBookModal">
+                    <button class="btn btn-primary-forest btn-sm" data-bs-toggle="modal" data-bs-target="#addBookModal">
                         <i class="fa-solid fa-plus me-1"></i> Add New Book
                     </button>
                     <button class="btn btn-outline-neutral btn-sm" onclick="loadDashboardStats()">
@@ -108,60 +121,60 @@
 
                 <!-- 6 Metric Cards -->
                 <div class="row g-3 mb-4">
-                    <div class="col-md-2 col-sm-4 col-6">
+                    <div class="col-lg-2 col-md-4 col-sm-6 col-6">
                         <div class="stat-card-modern">
                             <div class="stat-meta">
-                                <div class="stat-icon-wrapper bg-primary text-white"><i class="fa-solid fa-book"></i></div>
+                                <div class="stat-icon-wrapper"><i class="fa-solid fa-book"></i></div>
                                 <span class="stat-badge">Catalog</span>
                             </div>
                             <div class="stat-number" id="statTotalBooks">0</div>
                             <div class="stat-title">Book Titles</div>
                         </div>
                     </div>
-                    <div class="col-md-2 col-sm-4 col-6">
+                    <div class="col-lg-2 col-md-4 col-sm-6 col-6">
                         <div class="stat-card-modern">
                             <div class="stat-meta">
-                                <div class="stat-icon-wrapper bg-secondary text-white"><i class="fa-solid fa-copy"></i></div>
+                                <div class="stat-icon-wrapper"><i class="fa-solid fa-copy"></i></div>
                                 <span class="stat-badge">Physical</span>
                             </div>
                             <div class="stat-number" id="statTotalCopies">0</div>
                             <div class="stat-title">Total Copies</div>
                         </div>
                     </div>
-                    <div class="col-md-2 col-sm-4 col-6">
+                    <div class="col-lg-2 col-md-4 col-sm-6 col-6">
                         <div class="stat-card-modern">
                             <div class="stat-meta">
-                                <div class="stat-icon-wrapper bg-success text-white"><i class="fa-solid fa-check-double"></i></div>
+                                <div class="stat-icon-wrapper"><i class="fa-solid fa-check-double"></i></div>
                                 <span class="stat-badge">Available</span>
                             </div>
                             <div class="stat-number text-success" id="statAvailableCopies">0</div>
                             <div class="stat-title">On Shelf</div>
                         </div>
                     </div>
-                    <div class="col-md-2 col-sm-4 col-6">
+                    <div class="col-lg-2 col-md-4 col-sm-6 col-6">
                         <div class="stat-card-modern">
                             <div class="stat-meta">
-                                <div class="stat-icon-wrapper bg-warning text-dark"><i class="fa-solid fa-hand-holding-hand"></i></div>
+                                <div class="stat-icon-wrapper"><i class="fa-solid fa-hand-holding-hand"></i></div>
                                 <span class="stat-badge">Circulating</span>
                             </div>
                             <div class="stat-number text-warning" id="statIssuedCopies">0</div>
                             <div class="stat-title">Active Loans</div>
                         </div>
                     </div>
-                    <div class="col-md-2 col-sm-4 col-6">
+                    <div class="col-lg-2 col-md-4 col-sm-6 col-6">
                         <div class="stat-card-modern">
                             <div class="stat-meta">
-                                <div class="stat-icon-wrapper bg-danger text-white"><i class="fa-solid fa-circle-exclamation"></i></div>
+                                <div class="stat-icon-wrapper"><i class="fa-solid fa-circle-exclamation"></i></div>
                                 <span class="stat-badge">Alert</span>
                             </div>
                             <div class="stat-number text-danger" id="statOverdueLoans">0</div>
                             <div class="stat-title">Overdue Loans</div>
                         </div>
                     </div>
-                    <div class="col-md-2 col-sm-4 col-6">
+                    <div class="col-lg-2 col-md-4 col-sm-6 col-6">
                         <div class="stat-card-modern">
                             <div class="stat-meta">
-                                <div class="stat-icon-wrapper bg-info text-dark"><i class="fa-solid fa-users"></i></div>
+                                <div class="stat-icon-wrapper"><i class="fa-solid fa-users"></i></div>
                                 <span class="stat-badge">Patrons</span>
                             </div>
                             <div class="stat-number" id="statTotalStudents">0</div>
@@ -183,7 +196,7 @@
                                         <h5 class="fw-bold text-dark mb-0">
                                             <i class="fa-solid fa-barcode text-primary me-2"></i>Issue Book Station
                                         </h5>
-                                        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-2 py-1">Dual Barcode Circulation</span>
+                                        <span class="badge badge-status-available px-3 py-1">Dual Barcode Circulation</span>
                                     </div>
                                     <p class="text-muted small mb-3">
                                         Scan or enter the Student ID Barcode, followed by the Physical Book Copy Barcode.
@@ -207,15 +220,17 @@
                                         <div id="issue-camera-box" class="scanner-container d-none my-2">
                                             <div id="issue-scanner-view"></div>
                                         </div>
-                                        <small class="text-muted" style="font-size: 0.75rem;">
-                                            <i class="fa-solid fa-keyboard me-1"></i> Hardware USB wedge scanners are also detected automatically on key press.
+                                        <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">
+                                            <i class="fa-solid fa-keyboard me-1 text-primary"></i> Hardware USB wedge scanners are also detected automatically on key press.
                                         </small>
                                     </div>
 
                                     <form id="issueBookForm" onsubmit="executeIssueBook(event)">
                                         <!-- Step 1: Student Barcode -->
                                         <div class="mb-3">
-                                            <label class="form-label fw-semibold small text-dark">1. Student Barcode or Roll Number <span class="text-danger">*</span></label>
+                                            <label class="form-label fw-semibold small text-dark">
+                                                <span class="workflow-step-badge">1</span> Student Barcode or Roll Number <span class="text-danger">*</span>
+                                            </label>
                                             <div class="input-group">
                                                 <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-id-card"></i></span>
                                                 <input type="text" id="issueStudentBarcode" class="form-control fw-bold font-monospace" placeholder="e.g. STU-APEX-1001" required>
@@ -224,13 +239,15 @@
                                                 </button>
                                             </div>
                                             <div class="form-text small text-muted">
-                                                Sample: Click to fill <a href="#" class="text-accent text-decoration-none" onclick="fillStudentDemo('STU-APEX-1001'); return false;">STU-APEX-1001</a>
+                                                Sample: Click to fill <a href="#" class="text-primary fw-semibold text-decoration-none" onclick="fillStudentDemo('STU-APEX-1001'); return false;">STU-APEX-1001</a>
                                             </div>
                                         </div>
 
                                         <!-- Step 2: Book Copy Barcode -->
                                         <div class="mb-3">
-                                            <label class="form-label fw-semibold small text-dark">2. Physical Book-Copy Barcode <span class="text-danger">*</span></label>
+                                            <label class="form-label fw-semibold small text-dark">
+                                                <span class="workflow-step-badge">2</span> Physical Book-Copy Barcode <span class="text-danger">*</span>
+                                            </label>
                                             <div class="input-group">
                                                 <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-barcode"></i></span>
                                                 <input type="text" id="issueCopyBarcode" class="form-control fw-bold font-monospace" placeholder="e.g. BC-APEX-101-2" required>
@@ -239,18 +256,20 @@
                                                 </button>
                                             </div>
                                             <div class="form-text small text-muted">
-                                                Sample: Click to fill <a href="#" class="text-accent text-decoration-none" onclick="fillCopyDemo('BC-APEX-101-2'); return false;">BC-APEX-101-2</a> or <a href="#" class="text-accent text-decoration-none" onclick="fillCopyDemo('BC-APEX-102-1'); return false;">BC-APEX-102-1</a>
+                                                Sample: Click to fill <a href="#" class="text-primary fw-semibold text-decoration-none" onclick="fillCopyDemo('BC-APEX-101-2'); return false;">BC-APEX-101-2</a> or <a href="#" class="text-primary fw-semibold text-decoration-none" onclick="fillCopyDemo('BC-APEX-102-1'); return false;">BC-APEX-102-1</a>
                                             </div>
                                         </div>
 
-                                        <!-- Loan Due Date -->
+                                        <!-- Step 3: Loan Due Date -->
                                         <div class="mb-4">
-                                            <label class="form-label fw-semibold small text-dark">Loan Due Date (14-Day Default)</label>
+                                            <label class="form-label fw-semibold small text-dark">
+                                                <span class="workflow-step-badge">3</span> Loan Due Date (14-Day Default Period)
+                                            </label>
                                             <input type="date" id="issueDueDate" class="form-control">
                                         </div>
 
                                         <div class="d-grid">
-                                            <button type="submit" id="issueSubmitBtn" class="btn btn-accent py-2 fw-semibold">
+                                            <button type="submit" id="issueSubmitBtn" class="btn btn-primary-forest py-2 fw-semibold">
                                                 <i class="fa-solid fa-circle-check me-2"></i> Issue Book & Update Inventory
                                             </button>
                                         </div>
@@ -303,7 +322,7 @@
                                         <h5 class="fw-bold text-dark mb-0">
                                             <i class="fa-solid fa-rotate-left text-danger me-2"></i>Return Book Station
                                         </h5>
-                                        <span class="badge bg-danger bg-opacity-10 text-danger border border-danger px-2 py-1">Barcode Check-In</span>
+                                        <span class="badge badge-status-lost px-3 py-1">Barcode Check-In</span>
                                     </div>
                                     <p class="text-muted small mb-3">
                                         Scan the physical copy's barcode. The active loan is identified, overdue duration calculated, and status restored to AVAILABLE.
@@ -331,7 +350,9 @@
 
                                     <form id="returnBookForm" onsubmit="executeReturnBook(event)">
                                         <div class="mb-3">
-                                            <label class="form-label fw-semibold small text-dark">Physical Book-Copy Barcode <span class="text-danger">*</span></label>
+                                            <label class="form-label fw-semibold small text-dark">
+                                                <span class="workflow-step-badge">1</span> Physical Book-Copy Barcode <span class="text-danger">*</span>
+                                            </label>
                                             <div class="input-group">
                                                 <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-barcode"></i></span>
                                                 <input type="text" id="returnCopyBarcode" class="form-control fw-bold font-monospace" placeholder="e.g. BC-APEX-101-1" required>
@@ -340,12 +361,14 @@
                                                 </button>
                                             </div>
                                             <div class="form-text small text-muted">
-                                                Sample: Click to fill <a href="#" class="text-danger text-decoration-none" onclick="fillReturnDemo('BC-APEX-101-1'); return false;">BC-APEX-101-1</a>
+                                                Sample: Click to fill <a href="#" class="text-danger fw-semibold text-decoration-none" onclick="fillReturnDemo('BC-APEX-101-1'); return false;">BC-APEX-101-1</a>
                                             </div>
                                         </div>
 
                                         <div class="mb-4">
-                                            <label class="form-label fw-semibold small text-dark">Return Remarks / Shelf Condition</label>
+                                            <label class="form-label fw-semibold small text-dark">
+                                                <span class="workflow-step-badge">2</span> Return Remarks / Shelf Condition
+                                            </label>
                                             <input type="text" id="returnRemarks" class="form-control" placeholder="Optional notes (e.g. Returned in good condition)">
                                         </div>
 
@@ -385,7 +408,7 @@
                                     <i class="fa-solid fa-book text-primary me-2"></i>College Book Catalog
                                 </h6>
                                 <div class="d-flex gap-2">
-                                    <button class="btn btn-sm btn-accent" data-bs-toggle="modal" data-bs-target="#addBookModal">
+                                    <button class="btn btn-sm btn-primary-forest" data-bs-toggle="modal" data-bs-target="#addBookModal">
                                         <i class="fa-solid fa-plus me-1"></i> Add New Book
                                     </button>
                                     <button class="btn btn-sm btn-outline-neutral" onclick="loadBooks()">
@@ -425,7 +448,7 @@
                                     <input type="text" id="studentSearchInput" class="form-control" placeholder="Search by name, ID, department, or barcode..." onkeyup="if(event.key==='Enter') loadStudents()">
                                 </div>
                                 <div class="d-flex gap-2">
-                                    <button class="btn btn-sm btn-accent" onclick="loadStudents()">
+                                    <button class="btn btn-sm btn-primary-forest" onclick="loadStudents()">
                                         <i class="fa-solid fa-search me-1"></i> Search
                                     </button>
                                     <button class="btn btn-sm btn-outline-neutral" onclick="document.getElementById('studentSearchInput').value=''; loadStudents();">
@@ -543,7 +566,7 @@
             <div class="modal-content border-0 shadow">
                 <div class="modal-header border-bottom py-3">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+                        <div class="brand-icon-box" style="width: 34px; height: 34px; font-size: 1rem;">
                             <i class="fa-solid fa-plus"></i>
                         </div>
                         <h5 class="modal-title fw-bold text-dark mb-0">Add Book to College Catalog</h5>
@@ -583,7 +606,7 @@
                             </div>
                         </div>
                         <div class="d-grid mt-4">
-                            <button type="submit" class="btn btn-accent py-2">
+                            <button type="submit" class="btn btn-primary-forest py-2">
                                 <i class="fa-solid fa-floppy-disk me-2"></i> Save Book to Catalog
                             </button>
                         </div>
@@ -599,7 +622,7 @@
             <div class="modal-content border-0 shadow">
                 <div class="modal-header border-bottom py-3">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+                        <div class="brand-icon-box" style="width: 34px; height: 34px; font-size: 1rem;">
                             <i class="fa-solid fa-barcode"></i>
                         </div>
                         <h5 class="modal-title fw-bold text-dark mb-0">
@@ -616,13 +639,13 @@
                             <input type="hidden" id="addCopyBookId">
                             <div class="row g-2">
                                 <div class="col-md-4">
-                                    <input type="text" id="copyBarcodeCustom" class="form-control form-control-sm" placeholder="Barcode (auto-generated if empty)">
+                                    <input type="text" id="copyBarcodeCustom" class="form-control form-control-sm font-monospace" placeholder="Barcode (auto-generated if empty)">
                                 </div>
                                 <div class="col-md-4">
                                     <input type="text" id="copyRackLocation" class="form-control form-control-sm" placeholder="Shelf (e.g. Rack CS-02)">
                                 </div>
                                 <div class="col-md-4">
-                                    <button type="submit" class="btn btn-sm btn-accent w-100">
+                                    <button type="submit" class="btn btn-sm btn-primary-forest w-100">
                                         <i class="fa-solid fa-barcode me-1"></i> Add Physical Copy
                                     </button>
                                 </div>
@@ -666,6 +689,13 @@
         const currentUser = api.getUser();
         let scannerCtrl = null;
         let activeScannerMode = null; // 'issue' or 'return'
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('appSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (sidebar) sidebar.classList.toggle('show');
+            if (backdrop) backdrop.classList.toggle('show');
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('navLibrarianName').textContent = currentUser.fullName;
@@ -778,7 +808,7 @@
                         </span>
                     </div>
                     <div class="row g-2 mt-2 pt-2 border-top small text-muted">
-                        <div class="col-6"><strong>Barcode:</strong> <code>${s.studentBarcode}</code></div>
+                        <div class="col-6"><strong>Barcode:</strong> <code class="text-primary font-monospace">${s.studentBarcode}</code></div>
                         <div class="col-6"><strong>Active Loans:</strong> ${s.activeLoansCount} / ${s.maxBooksAllowed}</div>
                     </div>
                 `;
@@ -811,7 +841,7 @@
                     <div class="row g-2 mt-2 pt-2 border-top small text-muted">
                         <div class="col-6"><strong>Copy Number:</strong> #${c.copyNumber}</div>
                         <div class="col-6"><strong>Shelf Rack:</strong> ${c.rackLocation || 'General Shelf'}</div>
-                        <div class="col-12"><strong>Barcode:</strong> <code>${c.barcode}</code></div>
+                        <div class="col-12"><strong>Barcode:</strong> <code class="text-primary font-monospace">${c.barcode}</code></div>
                     </div>
                 `;
             } catch (err) {
@@ -888,7 +918,7 @@
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div>
                             <h6 class="fw-bold text-dark mb-0">${loan.bookTitle}</h6>
-                            <small class="text-muted">Copy: #${loan.copyNumber} | <code>${loan.copyBarcode}</code></small>
+                            <small class="text-muted">Copy: #${loan.copyNumber} | <code class="font-monospace">${loan.copyBarcode}</code></small>
                         </div>
                         <span class="badge ${isOverdue ? 'badge-status-lost' : 'badge-status-issued'}">
                             ${isOverdue ? 'OVERDUE' : 'ACTIVE LOAN'}
@@ -896,7 +926,7 @@
                     </div>
                     <div class="mt-3 p-3 bg-light rounded border small">
                         <div><strong>Borrower Student:</strong> ${loan.studentName} (${loan.studentIdNumber})</div>
-                        <div><strong>Student Barcode:</strong> <code>${loan.studentBarcode}</code></div>
+                        <div><strong>Student Barcode:</strong> <code class="text-primary font-monospace">${loan.studentBarcode}</code></div>
                         <div class="mt-2 text-secondary">
                             <div><strong>Issued On:</strong> ${loan.issueDate}</div>
                             <div class="${isOverdue ? 'text-danger fw-bold' : ''}"><strong>Due Date:</strong> ${loan.dueDate}</div>
@@ -1046,7 +1076,7 @@
                     return `
                         <tr>
                             <td><strong>#${c.copyNumber}</strong></td>
-                            <td><code>${c.barcode}</code></td>
+                            <td><code class="font-monospace text-primary">${c.barcode}</code></td>
                             <td>${c.rackLocation || 'General Shelf'}</td>
                             <td><span class="badge ${isAvail ? 'badge-status-available' : 'badge-status-issued'}">${c.status}</span></td>
                             <td>
@@ -1112,7 +1142,7 @@
                     <tr>
                         <td><strong>${s.studentIdNumber}</strong></td>
                         <td class="fw-semibold text-dark">${s.fullName}</td>
-                        <td><code>${s.studentBarcode}</code></td>
+                        <td><code class="font-monospace text-primary">${s.studentBarcode}</code></td>
                         <td>${s.department || 'General'}</td>
                         <td><span class="badge ${s.activeLoansCount > 0 ? 'bg-warning text-dark' : 'bg-light text-dark'}">${s.activeLoansCount}</span></td>
                         <td>${s.maxBooksAllowed}</td>
@@ -1159,7 +1189,7 @@
                         <tr>
                             <td class="fw-bold text-dark">${l.bookTitle}</td>
                             <td>${l.studentName} <small class="text-muted">(${l.studentIdNumber})</small></td>
-                            <td><code>${l.copyBarcode}</code></td>
+                            <td><code class="font-monospace text-primary">${l.copyBarcode}</code></td>
                             <td>${l.issueDate}</td>
                             <td class="${isOverdue ? 'text-danger fw-bold' : ''}">${l.dueDate}</td>
                             <td><span class="badge ${isOverdue ? 'badge-status-lost' : 'badge-status-issued'}">${l.status}</span></td>
@@ -1206,7 +1236,7 @@
                             <td>#${h.id}</td>
                             <td class="fw-bold text-dark">${h.bookTitle}</td>
                             <td>${h.studentName}</td>
-                            <td><code>${h.copyBarcode}</code></td>
+                            <td><code class="font-monospace text-primary">${h.copyBarcode}</code></td>
                             <td>${h.issueDate}</td>
                             <td>${h.dueDate}</td>
                             <td>${h.returnDate || '<span class="text-muted">Active</span>'}</td>

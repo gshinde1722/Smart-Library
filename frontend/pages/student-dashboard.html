@@ -18,16 +18,24 @@
 <body>
 
     <div class="app-container">
+        <!-- Sidebar Navigation Backdrop (Mobile) -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
+
         <!-- Sidebar Navigation -->
         <aside class="app-sidebar">
-            <div class="sidebar-brand">
-                <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
-                    <i class="fa-solid fa-graduation-cap"></i>
+            <div class="sidebar-brand justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="brand-icon-box" style="width: 34px; height: 34px; font-size: 1rem;">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <div class="sidebar-brand-title">Smart Library</div>
+                        <span class="sidebar-role-badge role-student">Student Portal</span>
+                    </div>
                 </div>
-                <div>
-                    <span class="fw-bold">Smart Library</span>
-                    <span class="sidebar-role-badge">Student Portal</span>
-                </div>
+                <button class="btn btn-link text-white d-lg-none p-1" onclick="toggleSidebar()" aria-label="Close Navigation">
+                    <i class="fa-solid fa-xmark fs-5"></i>
+                </button>
             </div>
 
             <nav class="sidebar-nav nav flex-column" role="tablist">
@@ -76,15 +84,20 @@
         <div class="app-main">
             <!-- Header Bar -->
             <header class="main-header">
-                <div>
-                    <h5 class="fw-bold mb-0 text-dark">Student Circulation Desk</h5>
-                    <small class="text-muted" id="headerSubtitle">Manage your borrowed books, active loans, and catalog searches.</small>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-neutral btn-sm d-lg-none" type="button" onclick="toggleSidebar()" aria-label="Open Navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h5 class="fw-bold mb-0 text-dark">Student Library Portal</h5>
+                        <small class="text-muted" id="headerSubtitle">Manage your borrowed books, active loans, and catalog searches.</small>
+                    </div>
                 </div>
                 <div class="d-flex align-items-center gap-3">
                     <span class="badge badge-status-available px-3 py-2" id="studentStatusBadge">
                         <i class="fa-solid fa-check-circle me-1"></i> Active Member
                     </span>
-                    <button class="btn btn-outline-neutral btn-sm" onclick="api.logout()">
+                    <button class="btn btn-outline-neutral btn-sm px-3" onclick="api.logout()">
                         <i class="fa-solid fa-arrow-right-from-bracket me-1 text-muted"></i> Sign Out
                     </button>
                 </div>
@@ -100,7 +113,7 @@
                         <div class="app-card h-100 p-4">
                             <div class="d-flex justify-content-between align-items-start mb-3">
                                 <div>
-                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-1 rounded-pill mb-2 fw-semibold">
+                                    <span class="badge bg-soft-green text-forest border px-3 py-1 rounded-pill mb-2 fw-semibold">
                                         <i class="fa-solid fa-id-card me-1"></i> Digital Library Card
                                     </span>
                                     <h4 class="fw-bold text-dark mb-1" id="studentHeaderName">Loading Student...</h4>
@@ -133,7 +146,7 @@
                             <div class="col-6">
                                 <div class="stat-card-modern h-100">
                                     <div class="stat-meta">
-                                        <div class="stat-icon-wrapper bg-warning text-dark">
+                                        <div class="stat-icon-wrapper forest">
                                             <i class="fa-solid fa-book-open"></i>
                                         </div>
                                         <span class="stat-badge">Current</span>
@@ -145,7 +158,7 @@
                             <div class="col-6">
                                 <div class="stat-card-modern h-100">
                                     <div class="stat-meta">
-                                        <div class="stat-icon-wrapper bg-primary text-white">
+                                        <div class="stat-icon-wrapper gold">
                                             <i class="fa-solid fa-clock-rotate-left"></i>
                                         </div>
                                         <span class="stat-badge">Total</span>
@@ -157,7 +170,7 @@
                             <div class="col-6">
                                 <div class="stat-card-modern h-100">
                                     <div class="stat-meta">
-                                        <div class="stat-icon-wrapper bg-danger text-white">
+                                        <div class="stat-icon-wrapper rose">
                                             <i class="fa-solid fa-circle-exclamation"></i>
                                         </div>
                                         <span class="stat-badge">Alert</span>
@@ -169,7 +182,7 @@
                             <div class="col-6">
                                 <div class="stat-card-modern h-100">
                                     <div class="stat-meta">
-                                        <div class="stat-icon-wrapper bg-info text-dark">
+                                        <div class="stat-icon-wrapper green">
                                             <i class="fa-solid fa-shield-halved"></i>
                                         </div>
                                         <span class="stat-badge">Quota</span>
@@ -190,7 +203,7 @@
                         <div class="app-card">
                             <div class="app-card-header">
                                 <h6 class="app-card-title">
-                                    <i class="fa-solid fa-book-bookmark text-primary me-2"></i>Currently Borrowed Books
+                                    <i class="fa-solid fa-book-bookmark text-forest me-2"></i>Currently Borrowed Books
                                 </h6>
                                 <button class="btn btn-sm btn-outline-neutral" onclick="loadActiveLoans()">
                                     <i class="fa-solid fa-rotate-right me-1 text-muted"></i> Refresh
@@ -200,7 +213,7 @@
                                 <div class="table-responsive">
                                     <table class="table-modern">
                                         <thead>
-                                            <tr>
+                            <tr>
                                                 <th>Book Title</th>
                                                 <th>Author</th>
                                                 <th>Copy Barcode</th>
@@ -212,7 +225,7 @@
                                         <tbody id="activeLoansTableBody">
                                             <tr>
                                                 <td colspan="6" class="text-center py-4 text-muted">
-                                                    <div class="spinner-border spinner-border-sm text-primary"></div> Loading active loans...
+                                                    <div class="spinner-border spinner-border-sm text-success"></div> Loading active loans...
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -238,7 +251,7 @@
                                             <input type="text" id="catalogCategoryFilter" class="form-control form-control-sm" placeholder="Filter by category (e.g. Computer Science)">
                                         </div>
                                         <div class="col-md-3 d-flex gap-2">
-                                            <button class="btn btn-sm btn-accent flex-grow-1" onclick="searchBooks()">
+                                            <button class="btn btn-sm btn-forest flex-grow-1" onclick="searchBooks()">
                                                 <i class="fa-solid fa-filter me-1"></i> Search
                                             </button>
                                             <button class="btn btn-sm btn-outline-neutral" onclick="resetBookSearch()">
@@ -278,7 +291,7 @@
                         <div class="app-card">
                             <div class="app-card-header">
                                 <h6 class="app-card-title">
-                                    <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Borrowing History Log
+                                    <i class="fa-solid fa-clock-rotate-left text-forest me-2"></i>Borrowing History Log
                                 </h6>
                                 <button class="btn btn-sm btn-outline-neutral" onclick="loadHistory()">
                                     <i class="fa-solid fa-rotate-right me-1 text-muted"></i> Refresh
@@ -313,57 +326,77 @@
                     <!-- TAB 4: Profile Settings -->
                     <div class="tab-pane fade" id="tab-profile" role="tabpanel">
                         <div class="row justify-content-center">
-                            <div class="col-lg-9">
+                            <div class="col-lg-10">
                                 <div class="app-card">
                                     <div class="app-card-header">
                                         <h6 class="app-card-title">
-                                            <i class="fa-solid fa-user-gear text-primary me-2"></i>My Student Profile & Credentials
+                                            <i class="fa-solid fa-user-gear text-forest me-2"></i>My Student Profile & Credentials
                                         </h6>
                                     </div>
                                     <div class="p-4">
                                         <form id="profileForm" onsubmit="saveProfile(event)">
-                                            <div class="row g-3">
-                                                <div class="col-md-6">
-                                                    <label class="form-label fw-semibold small text-dark">Affiliated College</label>
-                                                    <input type="text" id="profCollege" class="form-control bg-light" readonly>
+                                            <!-- Section 1: Academic Credentials -->
+                                            <div class="mb-4">
+                                                <div class="d-flex align-items-center gap-2 mb-3">
+                                                    <span class="badge bg-soft-green text-forest border px-2 py-1 small fw-semibold">1</span>
+                                                    <h6 class="fw-bold mb-0 text-dark">Institutional Credentials (Read-Only)</h6>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label fw-semibold small text-dark">Student ID / Roll Number</label>
-                                                    <input type="text" id="profStudentId" class="form-control bg-light" readonly>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label fw-semibold small text-dark">Barcode Identifier</label>
-                                                    <input type="text" id="profBarcode" class="form-control fw-bold font-monospace bg-light" readonly>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label fw-semibold small text-dark">Account Username</label>
-                                                    <input type="text" id="profUsername" class="form-control bg-light" readonly>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label fw-semibold small text-dark">Full Legal Name <span class="text-danger">*</span></label>
-                                                    <input type="text" id="profFullName" class="form-control" required>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label fw-semibold small text-dark">Phone Number</label>
-                                                    <input type="text" id="profPhone" class="form-control">
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label fw-semibold small text-dark">Department / Major</label>
-                                                    <input type="text" id="profDepartment" class="form-control">
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label fw-semibold small text-dark">Year of Study</label>
-                                                    <select id="profYear" class="form-select">
-                                                        <option value="1st Year">1st Year</option>
-                                                        <option value="2nd Year">2nd Year</option>
-                                                        <option value="3rd Year">3rd Year</option>
-                                                        <option value="4th Year">4th Year</option>
-                                                        <option value="Postgraduate">Postgraduate</option>
-                                                    </select>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold small text-dark">Affiliated College</label>
+                                                        <input type="text" id="profCollege" class="form-control bg-light" readonly>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold small text-dark">Student ID / Roll Number</label>
+                                                        <input type="text" id="profStudentId" class="form-control bg-light" readonly>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold small text-dark">Barcode Identifier</label>
+                                                        <input type="text" id="profBarcode" class="form-control fw-bold font-monospace bg-light" readonly>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold small text-dark">Account Username</label>
+                                                        <input type="text" id="profUsername" class="form-control bg-light" readonly>
+                                                    </div>
                                                 </div>
                                             </div>
+
+                                            <hr class="my-4 text-secondary-subtle">
+
+                                            <!-- Section 2: Contact & Study Details -->
+                                            <div class="mb-3">
+                                                <div class="d-flex align-items-center gap-2 mb-3">
+                                                    <span class="badge bg-soft-green text-forest border px-2 py-1 small fw-semibold">2</span>
+                                                    <h6 class="fw-bold mb-0 text-dark">Personal & Academic Details</h6>
+                                                </div>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold small text-dark">Full Legal Name <span class="text-danger">*</span></label>
+                                                        <input type="text" id="profFullName" class="form-control" required>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold small text-dark">Phone Number</label>
+                                                        <input type="text" id="profPhone" class="form-control" placeholder="e.g. +91 9876543210">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold small text-dark">Department / Major</label>
+                                                        <input type="text" id="profDepartment" class="form-control" placeholder="e.g. Computer Science & Engineering">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label fw-semibold small text-dark">Year of Study</label>
+                                                        <select id="profYear" class="form-select">
+                                                            <option value="1st Year">1st Year</option>
+                                                            <option value="2nd Year">2nd Year</option>
+                                                            <option value="3rd Year">3rd Year</option>
+                                                            <option value="4th Year">4th Year</option>
+                                                            <option value="Postgraduate">Postgraduate</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                             <div class="mt-4 pt-3 border-top text-end">
-                                                <button type="submit" class="btn btn-accent px-4 py-2">
+                                                <button type="submit" class="btn btn-forest px-4 py-2">
                                                     <i class="fa-solid fa-floppy-disk me-1"></i> Save Changes
                                                 </button>
                                             </div>
@@ -398,12 +431,12 @@
                         <div class="col-md-6"><strong class="small text-muted d-block">Author</strong> <span id="modalBookAuthor" class="fw-semibold text-dark">-</span></div>
                         <div class="col-md-6"><strong class="small text-muted d-block">ISBN</strong> <span id="modalBookIsbn" class="font-monospace text-dark">-</span></div>
                         <div class="col-md-6"><strong class="small text-muted d-block">Publisher</strong> <span id="modalBookPublisher" class="text-dark">-</span></div>
-                        <div class="col-md-6"><strong class="small text-muted d-block">Category</strong> <span id="modalBookCategory" class="badge bg-light text-dark border">-</span></div>
+                        <div class="col-md-6"><strong class="small text-muted d-block">Category</strong> <span id="modalBookCategory" class="badge bg-soft-green text-forest border">-</span></div>
                         <div class="col-md-6"><strong class="small text-muted d-block">Edition</strong> <span id="modalBookEdition" class="text-dark">-</span></div>
                     </div>
                     <div class="mb-4">
                         <strong class="small text-muted d-block mb-1">Description</strong>
-                        <p class="text-muted small mb-0 p-3 bg-light rounded" id="modalBookDescription">No description available.</p>
+                        <p class="text-muted small mb-0 p-3 bg-light rounded border" id="modalBookDescription">No description available.</p>
                     </div>
                     <h6 class="fw-bold text-dark mb-2">Shelf Copies & Real-Time Availability</h6>
                     <div class="table-responsive">
@@ -440,6 +473,13 @@
         document.addEventListener('DOMContentLoaded', () => {
             initStudentDashboard();
         });
+
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.app-sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (sidebar) sidebar.classList.toggle('show');
+            if (backdrop) backdrop.classList.toggle('show');
+        }
 
         async function initStudentDashboard() {
             await loadProfile();
@@ -502,9 +542,19 @@
                 if (loans.length === 0) {
                     tbody.innerHTML = `
                         <tr>
-                            <td colspan="6" class="text-center py-5 text-muted">
-                                <i class="fa-solid fa-book-open fs-2 text-secondary mb-2 d-block"></i>
-                                You have no currently borrowed books. Explore the catalog to borrow titles!
+                            <td colspan="6" class="p-0">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">
+                                        <i class="fa-solid fa-book-open"></i>
+                                    </div>
+                                    <div class="empty-state-title">No books currently borrowed</div>
+                                    <div class="empty-state-desc mb-3">
+                                        You have no active loans right now. Explore the library catalog to find titles for your coursework.
+                                    </div>
+                                    <button class="btn btn-sm btn-forest" onclick="document.querySelector('[data-bs-target=\\'#tab-catalog\\']').click()">
+                                        <i class="fa-solid fa-magnifying-glass me-1"></i> Search Catalog
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     `;
@@ -537,7 +587,7 @@
             const category = document.getElementById('catalogCategoryFilter').value.trim();
             const tbody = document.getElementById('catalogTableBody');
 
-            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm text-primary"></div> Searching books...</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm text-success"></div> Searching books...</td></tr>';
 
             try {
                 const query = new URLSearchParams();
@@ -548,7 +598,24 @@
                 const books = res.data || [];
 
                 if (books.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No books found matching your query.</td></tr>';
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="p-0">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                    </div>
+                                    <div class="empty-state-title">No books found</div>
+                                    <div class="empty-state-desc mb-3">
+                                        No books matched your search query. Try different keywords or clear your category filter.
+                                    </div>
+                                    <button class="btn btn-sm btn-outline-neutral" onclick="resetBookSearch()">
+                                        <i class="fa-solid fa-rotate-left me-1"></i> Reset Filters
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
                     return;
                 }
 
@@ -559,7 +626,7 @@
                         <tr>
                             <td class="fw-bold text-dark">${b.title}</td>
                             <td>${b.author}</td>
-                            <td><span class="badge bg-light text-dark border">${b.category || 'General'}</span></td>
+                            <td><span class="badge bg-soft-green text-forest border">${b.category || 'General'}</span></td>
                             <td><small class="text-muted font-monospace">${b.isbn || 'N/A'}</small></td>
                             <td><strong>${b.availableCopies}</strong> / ${b.totalCopies}</td>
                             <td>
@@ -569,7 +636,7 @@
                             </td>
                             <td>
                                 <button class="btn btn-sm btn-outline-neutral" onclick="viewBookDetails(${b.id})">
-                                    <i class="fa-solid fa-eye me-1 text-primary"></i> Details
+                                    <i class="fa-solid fa-eye me-1 text-forest"></i> Details
                                 </button>
                             </td>
                         </tr>
@@ -610,7 +677,7 @@
 
                 const copiesTbody = document.getElementById('modalBookCopiesTable');
                 if (copies.length === 0) {
-                    copiesTbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No copies cataloged yet.</td></tr>';
+                    copiesTbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">No copies cataloged yet.</td></tr>';
                 } else {
                     copiesTbody.innerHTML = copies.map(c => {
                         const isAvail = c.status === 'AVAILABLE';
@@ -643,7 +710,21 @@
                 const history = res.data || [];
 
                 if (history.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No borrowing history records yet.</td></tr>';
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="8" class="p-0">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                    </div>
+                                    <div class="empty-state-title">No borrowing history yet</div>
+                                    <div class="empty-state-desc">
+                                        Your complete borrowing records—including issue dates, due dates, and return statuses—will appear here as you borrow books.
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
                     return;
                 }
 
